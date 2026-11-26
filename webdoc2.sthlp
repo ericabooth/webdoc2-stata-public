@@ -132,7 +132,7 @@ Drop-in replacement for {cmd:webdoc init}. Locates {cmd:header.html} in the
 working directory or on the adopath (or a file you specify) and injects it
 into the document {cmd:<head>}. If no {cmd:header.html} is found, it uses the
 identical built-in copy stored in {cmd:_webdoc2_header.ado}, so a plain
-{cmd:net install} or {cmd:ssc install} works without {cmd:net get}.
+{cmd:net install} works without {cmd:net get}.
 This enables the Bootstrap 5 accordion, responsive navbar, back-to-top button,
 and the TOC without any manual {cmd:header()} options.
 The name may be typed with or without quotes ({cmd:wdinit "my report"} for a
@@ -428,11 +428,10 @@ Example:
 {title:Installation}
 
 {pstd}
-{cmd:net install webdoc2} (or {cmd:ssc install webdoc2}) is enough: {cmd:wdinit}
+{cmd:net install webdoc2} is enough: {cmd:wdinit}
 uses the built-in header when {cmd:header.html} is not installed.
 {cmd:net install} does not copy {cmd:header.html} (an ancillary file); to get
-an editable copy for a custom theme, run {cmd:net get webdoc2} (or
-{cmd:ssc install webdoc2, all}), which places it in the working directory.
+an editable copy for a custom theme, run {cmd:net get webdoc2}, which places it in the working directory.
 A {cmd:header.html} in the working directory or on the adopath takes
 precedence over the built-in copy.
 
