@@ -54,7 +54,7 @@ will use) and display this help file:
 {phang2}{cmd:wgraph} [{it:name}] [{cmd:,} {it:webdoc_graph_options}] {hline 2} Export the current graph into the page (alias for {cmd:webdoc graph}; e.g. {cmd:wgraph, width(600)}){p_end}
 
 {phang2}{cmd:wput} {it:text} {hline 2} Insert {cmd:<p>} {it:text} {cmd:</p>}{p_end}
-{phang2}{cmd:wputh1} {it:text} {hline 2} Insert {cmd:<h1 id="auto-slug">} {it:text} {cmd:</h1>} (id is the text slugified — see below){p_end}
+{phang2}{cmd:wputh1} {it:text} {hline 2} Insert {cmd:<h1 id="auto-slug">} {it:text} {cmd:</h1>} (id is the text slugified; see below){p_end}
 {phang2}{cmd:wputh2} {it:text} {hline 2} Insert {cmd:<h2 id="auto-slug">} {it:text} {cmd:</h2>} (id is the text slugified){p_end}
 {phang2}{cmd:wputh3} {it:text} {hline 2} Insert {cmd:<h3 id="auto-slug">} {it:text} {cmd:</h3>} (id is the text slugified){p_end}
 
@@ -118,14 +118,14 @@ Stata's working directory, not to the do-file. {cmd:webdoc2 sub/report.do}
 run from the parent folder therefore writes the report in the parent folder.
 Run the build from the do-file's folder, or add {cmd:webdoc}'s {cmd:cd}
 option ({cmd:webdoc2 sub/report.do, cd}) to build in the do-file's folder.
-Since 1.1.6 a report from an earlier build that sits next to the do-file is
+Since 1.1.6 a report from an earlier build that is in the do-file's folder is
 kept; before, it was emptied and deleted.
 
 
 {marker subcommands}{...}
 {title:Subcommands in Detail}
 
-{phang}{bf:wdinit — Bootstrap 5 initializer}
+{phang}{bf:wdinit: Bootstrap 5 initializer}
 
 {phang2}
 Drop-in replacement for {cmd:webdoc init}. Locates {cmd:header.html} in the
@@ -153,7 +153,7 @@ unchanged (e.g. {cmd:replace}, {cmd:grdir()}).{p_end}
 
 {phang2}
 {cmd:wd} [{it:name}] [{cmd:,} {it:options}] / {cmd:wdclose}: Wraps a block
-of Stata output in a plain {cmd:webdoc stlog} section — output appears inline
+of Stata output in a plain {cmd:webdoc stlog} section; output appears inline
 on the page. {it:options} are {cmd:webdoc stlog} options, except
 {cmd:nooutput}, {cmd:nodo}, {cmd:cmdlog}, and {cmd:dosave}: {cmd:webdoc do}
 applies those only to literal {cmd:webdoc stlog} lines it finds when it scans
@@ -176,13 +176,13 @@ code" collapsible accordion. Requires Bootstrap 5 JS (loaded by {cmd:wdinit}).
 {phang}{bf:HTML Wrappers}
 
 {phang2}
-{cmd:wput}, {cmd:wputh1}–{cmd:wputh3}: Insert paragraph and heading tags.
+{cmd:wput}, {cmd:wputh1} to {cmd:wputh3}: Insert paragraph and heading tags.
 All accept free-form text including commas and words like "using", "if", "in".
 
 {phang2}
 The three heading commands ({cmd:wputh1}, {cmd:wputh2}, {cmd:wputh3})
 automatically receive an {cmd:id="..."} attribute derived from the heading
-text — lowercased, runs of non-alphanumeric characters replaced by {cmd:-},
+text: lowercased, runs of non-alphanumeric characters replaced by {cmd:-},
 trimmed at both ends. Slugs are ASCII only: accented and other non-ASCII
 letters are dropped ({cmd:wputh1 Résumé} gives {cmd:id="r-sum"}), so for
 such headings write the tag yourself with {cmd:webdoc put}. This means you can link to a heading with
@@ -226,7 +226,7 @@ subpages or external URLs.
 {p2colreset}{...}
 
 {phang2}
-{cmd:wdnavitem} options (top-level links — subpages, external URLs):
+{cmd:wdnavitem} options (top-level links to subpages or external URLs):
 
 {p2colset 9 18 18 2}
 {p2col:{cmd:href()}}Link target. Use {cmd:file.html} for multi-page or a full URL for external.{p_end}
@@ -235,7 +235,7 @@ subpages or external URLs.
 
 {phang2}
 {cmd:wdnavdropdown} / {cmd:wdnavdropdownitem} / {cmd:wdnavdropdownclose}:
-Adds a dropdown menu inside the navbar — the preferred way to list in-page
+Adds a dropdown menu inside the navbar; this is the preferred way to list in-page
 anchor links. One {cmd:wdnavdropdown} block per page section group.
 
 {phang2}
@@ -313,7 +313,7 @@ Examples:{break}
 {cmd:wdiframe https://example.com, width(80%) height(900px) border}
 
 {phang2}
-{bf:Important — iframe targets must live in the same directory as the report.}
+{bf:Important: iframe targets must be in the same directory as the report.}
 When the parent HTML is opened via {cmd:file://} (the default for webdoc2
 output), modern browsers (Chrome, Safari, Firefox) enforce the same-origin
 policy {it:per directory} for the {cmd:file://} scheme. An iframe in
@@ -351,7 +351,7 @@ as the parent HTML and use a relative path:
 {txt}{hline}
 
 {phang2}
-Under {cmd:http://}, the file:// per-directory restriction disappears entirely —
+Under {cmd:http://}, the file:// per-directory restriction disappears entirely;
 absolute paths and external URLs all work. This is the recommended setup if
 you want dashboards on Desktop / Documents / elsewhere and a report stored
 in another folder.
@@ -359,14 +359,14 @@ in another folder.
 {phang2}
 {bf:Symptom of the bug:} the iframe in your rendered HTML has an empty
 {cmd:src}, malformed {cmd:src=""path""} (two quotes from passing a quoted
-positional arg into wdiframe — fixed in v1.1.3), or a 404-like blank panel.
+positional arg into wdiframe; fixed in v1.1.3), or a 404-like blank panel.
 Open the rendered HTML in a browser and check the JavaScript console
 ({cmd:Cmd-Option-J} in Chrome on Mac) for the underlying error.
 
 {phang2}
 {cmd:wdimg}: Insert a static image. Without {cmd:caption()}, emits a plain
 {cmd:<img>} sized to fit the page width. With {cmd:caption()}, wraps it in
-{cmd:<figure>}/{cmd:<figcaption>} for styled rendering (figure styling lives
+{cmd:<figure>}/{cmd:<figcaption>} for styled rendering (figure styling is defined
 in {cmd:header.html}). Use {cmd:wgraph} for Stata-generated graphs;
 {cmd:wdimg} is for PNG/JPG/SVG files you reference directly.
 
@@ -374,7 +374,7 @@ in {cmd:header.html}). Use {cmd:wgraph} for Stata-generated graphs;
 {p2col:{it:path}}First positional argument or {cmd:src()}: image path or URL.{p_end}
 {p2col:{cmd:width()}}Pixel or percentage width on the {cmd:<img>} element.{p_end}
 {p2col:{cmd:alt()}}Alt text for accessibility.{p_end}
-{p2col:{cmd:caption()}}Caption text — triggers the {cmd:<figure>} wrapper.{p_end}
+{p2col:{cmd:caption()}}Caption text; it triggers the {cmd:<figure>} wrapper.{p_end}
 {p2colreset}{...}
 
 {phang2}
@@ -384,14 +384,14 @@ Examples:{break}
 {cmd:wdimg figure2.png, caption(Figure 2: Price by region)}
 
 {phang2}
-{bf:Lists — LaTeX-style.} Three opener commands choose the marker style; one
+{bf:Lists (LaTeX-style).} Three opener commands set the marker style; one
 item command works inside any of them; one universal close command works for
 all three:
 
 {p2colset 9 22 22 2}
 {p2col:{cmd:wdlist}}Dashed bullets ({cmd:—}). Use for plain bulleted notes.{p_end}
 {p2col:{cmd:wditemize}}Round bullets (default browser disc/circle markers).{p_end}
-{p2col:{cmd:wdenumerate}}Numbered list ({cmd:<ol>} — 1, 2, 3, ...).{p_end}
+{p2col:{cmd:wdenumerate}}Numbered list ({cmd:<ol>}: 1, 2, 3, ...).{p_end}
 {p2col:{cmd:wditem} {it:text}}Adds one item. Accepts commas, "if", "in", etc.{p_end}
 {p2col:{cmd:wdlistend}}Closes whichever list is currently open.{p_end}
 {p2colreset}{...}
@@ -476,7 +476,7 @@ variables to use your own:
 {pstd}
 {bf:3. Bootstrap CDN themes.} To use a Bootstrap CDN Bootswatch theme instead
 of {cmd:header.html}, use {cmd:webdoc init} directly with the {cmd:header2}
-option — note this uses Bootstrap 3, which does NOT support the accordion or
+option. Note that this uses Bootstrap 3, which does NOT support the accordion or
 navbar features of webdoc2.
 
 {pstd}
@@ -486,8 +486,8 @@ navbar features of webdoc2.
 will break.
 
 {pstd}
-{bf:5. Anchor navigation.} Single-page reports just need {cmd:href(#slug)} —
-no section wrapper {cmd:<div>} required. {cmd:wputh1}/{cmd:wputh2}/{cmd:wputh3}
+{bf:5. Anchor navigation.} Single-page reports just need {cmd:href(#slug)};
+no section wrapper {cmd:<div>} is required. {cmd:wputh1}/{cmd:wputh2}/{cmd:wputh3}
 auto-generate the {cmd:id} attribute from the heading text (lowercased,
 non-alphanumerics → {cmd:-}). For multi-page reports, use {cmd:href(page.html)}.
 
@@ -500,7 +500,7 @@ free-form text with or without outer quotes.
 {title:Examples}
 
 {pstd}
-{bf:Full working example — every output type}
+{bf:Full working example: every output type}
 
 {pstd}
 Demonstrates: {cmd:wdinit}, navbar with dropdown (in-page links) and top-level
