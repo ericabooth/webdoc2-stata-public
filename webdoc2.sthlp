@@ -640,6 +640,18 @@ header when {cmd:header.html} was not installed, and accepts absolute and
 {bf:1.1.4} (08nov2026): {cmd:wdnavbar} brandhref() is accepted.{p_end}
 
 
+{title:Companion book}
+
+{pstd}
+{cmd:webdoc2} is used in Chapter 12 of:{p_end}
+
+{phang}
+Booth, E. A., and E. Teas.  January 2027.
+{it:Applied Program Evaluation Using Stata: A Practical Workflow from Data to}
+{it:Deliverables}.  Austin, TX: Applied Evidence Press.
+{browse "https://ericabooth.github.io/applied-evaluation-stata/"}{p_end}
+
+
 {marker author}{...}
 {title:Author}
 
