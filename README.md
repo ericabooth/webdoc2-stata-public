@@ -16,7 +16,7 @@ sysuse auto, clear
 regress price mpg weight
 wdclose
 
-wputh2 Same regression but collapsed by default
+wputh2 A second regression, collapsed by default
 button
 sysuse auto, clear
 regress price mpg weight foreign
