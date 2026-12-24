@@ -1,20 +1,15 @@
 *! Custom webdoc2 :  version 1.1.6 20261109 Eric Booth
-*!
-*! Note: Custom subcommands include:
-*!       wd and  wdclose
-*!       button and  buttonclose
-*!       graphbutton  and  graphbuttonclose
-*! 	    wput , h1put, ... h3put
-*!       wdnavbar  wdnavitem  wdnavbarclose  wdnavdropdown  wdnavdropdownitem  wdnavdropdownclose
-*!       wdtoc  wdwidth
-*!       wdinit
-*! 1.1.6: replace is parsed as an option, not deleted as a substring (grdir()
-*!   and other arguments containing "replace" survive); webdoc2 help returns
-*!   0; a report next to a do-file run from another folder is no longer
-*!   emptied and deleted; cleanup removes only webdoc's numbered stlog files;
-*!   the closing-command scrub runs in Mata and cannot fail the build; open
-*!   uses the absolute path, expands ~, and quotes the path for the shell.
-
+*! webdoc2: HTML reports from a do-file, built on Ben Jann's webdoc
+* Commands in the package:
+*       wd and  wdclose
+*       button and  buttonclose
+*       graphbutton  and  graphbuttonclose
+*       wput , wputh1, wputh2, wputh3
+*       wdnavbar  wdnavitem  wdnavbarclose  wdnavdropdown  wdnavdropdownitem  wdnavdropdownclose
+*       wdtoc  wdwidth  wdiframe  wdimg  wgraph
+*       wdlist  wditemize  wdenumerate  wditem  wdlistend
+*       wdinit
+* Version history: see help webdoc2
 
 
 **main program goes last so that others get recognized as subroutines!

@@ -1,7 +1,6 @@
 *! wdnavbar - Open a Bootstrap 5 navbar (use with wdnavitem / wdnavbarclose)
-*! 2026-11-08 (webdoc2 1.1.4): BRANDhref replaces BrandHref, which Stata never
-*!   matched to brandhref() on any version (r(198)); minimum abbreviation is
-*!   brand, so it does not collide with bg().
+* The shortest form of brandhref() is brand(), so that it does not collide
+* with bg().
 *cap program drop wdnavbar
 program define wdnavbar
 version 14

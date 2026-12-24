@@ -28,7 +28,7 @@ webdoc close
 That's a complete, navigable HTML report. Run `webdoc2 quickstart.do, open` and your browser opens it.
 
 > [!IMPORTANT]
-> **webdoc2 is a wrapper, not a fork.** It calls into Ben Jann's `webdoc` for the heavy lifting. **Changes to `webdoc` upstream may break `webdoc2`**. This is the trade‑off for the convenience layer. If you hit a parse error after a `webdoc` update, pin the working `webdoc` version (`ssc install webdoc, replace` from an older mirror) or open an issue.
+> **webdoc2 is a wrapper, not a fork.** It calls into Ben Jann's `webdoc` for the heavy lifting. **Changes to `webdoc` upstream may break `webdoc2`**. This is the trade‑off for the convenience layer. Keep a copy of the `webdoc.ado` that works; if you hit a parse error after a `webdoc` update, go back to that copy or open an issue.
 
 ---
 
@@ -39,7 +39,7 @@ That's a complete, navigable HTML report. Run `webdoc2 quickstart.do, open` and 
 - **Literate programming in plain Stata.** Headings, paragraphs, code blocks, graphs, lists, navbars: every output type is a one-word command (`wputh2`, `button`, `wdlist`, `wdnavbar`…). You write no `<div class="...">` boilerplate, no HTML escapes, and no JavaScript.
 - **Click-to-expand code and graph panels.** `button`/`buttonclose` and `graphbutton`/`graphbuttonclose` wrap any logged block in a Bootstrap accordion. Readers see your narrative; they click to dig into the code.
 - **Auto-anchored headings and TOC.** `wputh1 Summary Statistics` emits `<h1 id="summary-statistics">…</h1>` and JavaScript fills a `wdtoc` placeholder with links to every heading on the page, so you set no `id` by hand.
-- **Responsive Bootstrap-5 navbar.** `wdnavbar` + `wdnavdropdown` give you a sticky navbar with dropdown menus to in-page anchors and top-level external links. You write the structure in 5 lines, with no HTML.
+- **Responsive Bootstrap-5 navbar.** `wdnavbar` + `wdnavdropdown` give you a navbar with dropdown menus to in-page anchors and top-level external links. You write the structure in 5 lines, with no HTML.
 - **Embed dashboards.** `wdiframe sparkta_dashboard.html, height(800px)` drops an interactive dashboard into the report. It works with [`sparkta`](https://ideas.repec.org/c/boc/bocode/s459167.html) and `statashiny`.
 - **Reproducible by default.** Every report is built by re-running the do-file. Numbers, figures, and panel contents always match the code that produced them.
 - **One command to build + open + clean up.** `webdoc2 myreport.do, open cleanup` runs the do-file, scrubs the intermediate logs, and opens the HTML in your default browser.
@@ -50,7 +50,7 @@ That's a complete, navigable HTML report. Run `webdoc2 quickstart.do, open` and 
 
 ## Installation
 
-This is the **slightly tricky part**: `webdoc2` is a wrapper, so it depends on Ben Jann's `webdoc` being installed first. All three steps are one-liners in Stata.
+This is the **slightly tricky part**: `webdoc2` is a wrapper, so it depends on Ben Jann's `webdoc` being installed first. All three steps are one-liners in Stata. `webdoc2` requires Stata 14 or newer.
 
 ### 1. Install the upstream dependency (Ben Jann's `webdoc`)
 
@@ -63,14 +63,14 @@ That comes from SSC and is a hard dependency. `webdoc2` will not work without it
 ### 2. Install `webdoc2` itself from GitHub
 
 ```stata
-net install webdoc2, from("https://raw.githubusercontent.com/ericabooth/webdoc2-stata-public/main/") replace force
+net install webdoc2, from("https://raw.githubusercontent.com/ericabooth/webdoc2-stata-public/main/") replace
 ```
 
-This drops ~28 `.ado` files and the help file into your `PLUS` directory.
+This puts 29 `.ado` files and the help file in your `PLUS` directory.
 
 ### 3. (Optional) Get an editable `header.html`
 
-`net install` copies only recognised extensions (`.ado`, `.sthlp`, …), so `header.html` (the Bootstrap‑5 CSS/JS template) is an **ancillary** file. Since 1.1.5 you do not need it: when no `header.html` is in the working directory or on the adopath, `wdinit` uses an identical built-in copy stored in `_webdoc2_header.ado`, which `net install` and `ssc install` do place. Fetch the file only to edit it into a custom theme. To get the editable copy, run `net get`, which places it in the current directory:
+`net install` copies only recognised extensions (`.ado`, `.sthlp`, …), so `header.html` (the Bootstrap‑5 CSS/JS template) is an **ancillary** file. You do not need it: when no `header.html` is in the working directory or on the adopath, `wdinit` uses an identical built-in copy stored in `_webdoc2_header.ado`, which `net install` does place. Fetch the file only to edit it into a custom theme. To get the editable copy, run `net get`, which places it in the current directory:
 
 ```stata
 net get webdoc2, from("https://raw.githubusercontent.com/ericabooth/webdoc2-stata-public/main/")
@@ -94,14 +94,16 @@ If `header.html` is missing and no `headerfile()` is named, `wdinit` uses the bu
 
 ### Re-installing later
 
+Run the install line again:
+
 ```stata
-ado uninstall webdoc2
-net install webdoc2, from("https://raw.githubusercontent.com/ericabooth/webdoc2-stata-public/main/") replace force
+net install webdoc2, from("https://raw.githubusercontent.com/ericabooth/webdoc2-stata-public/main/") replace
 discard
 which webdoc2
 help webdoc2
-
 ```
+
+If `ado uninstall webdoc2` stops because the name matches more than one package, Stata has recorded the package twice. Run `adoupdate webdoc2`, which removes the older record, and try again.
 
 ### Manual install (no internet)
 
@@ -149,7 +151,6 @@ That's a complete, working report. Run `webdoc2 report.do, open`.
 
 ```stata
 wdinit report, replace
-wdwidth 1100px
 
 * Navbar with anchor-linked dropdown + external link
 wdnavbar My Report
@@ -201,7 +202,7 @@ webdoc close
 
 Build with `webdoc2 report.do, open cleanup`.
 
-See [examples/mwe_full.do](examples/mwe_full.do) for a longer reference that exercises every command in the package. It builds without errors and is run as part of the package smoke tests.
+See [examples/mwe_full.do](examples/mwe_full.do) for a longer example that uses every command except `wdimg` and `wdiframe`.
 
 ---
 
@@ -217,12 +218,12 @@ See [examples/mwe_full.do](examples/mwe_full.do) for a longer reference that exe
 | `button` … `buttonclose` | Collapsible "Click to view code" panel (runs the code, logs the output) |
 | `graphbutton` … `graphbuttonclose` | Same as `button` but for graphs; pair with `wgraph` inside the block |
 | `wgraph [NAME] [, width(N) webdoc-graph-options]` | Export the last graph (as `NAME.png` when named) at width `N` pixels; use inside `graphbutton`/`graphbuttonclose` |
-| `wdnavbar BRAND [, color() bg() brandhref(URL) id()]` … `wdnavbarclose` | Responsive sticky navbar (defaults `navbar-dark`, `bg-dark`, `#`, `mainNavbar`) |
+| `wdnavbar BRAND [, color() bg() brandhref(URL) id()]` … `wdnavbarclose` | Responsive navbar (defaults `navbar-dark`, `bg-dark`, `#`, `mainNavbar`). To keep it in view while the reader scrolls, use `bg(bg-dark sticky-top)`. |
 | `wdnavitem LABEL, href(URL) [active]` | Top‑level nav link (external URL or subpage) |
 | `wdnavdropdown LABEL [, id()]` … `wdnavdropdownclose` | Dropdown menu inside the navbar |
 | `wdnavdropdownitem LABEL, href(#anchor)` | One item inside a dropdown; `#anchor` matches a `wputh*` auto‑id |
 | `wdtoc [TITLE] [, depth(N) id() center indent(CSS length)]` | In‑page table of contents (JS auto‑fills with heading links) |
-| `wdwidth 1100px` | Override page content width (any CSS length; default 90%) |
+| `wdwidth 1100px` | Set the width of Bootstrap `.container` blocks (any CSS length; default 90%). Open one with `webdoc put <div class="container">` and close it with `webdoc put </div>`. |
 | `wdimg PATH [, width() alt() caption(TEXT) src()]` | Static image, optionally wrapped in `<figure>` |
 | `wdiframe SRC [, width() height(H) class() border src()]` | Embed an iframe (dashboards, sub‑reports) |
 | `wdlist` / `wditemize` / `wdenumerate` … `wditem TEXT` … `wdlistend` | Dashed / round / numbered lists |
@@ -243,7 +244,7 @@ webdoc2 myreport.do [, open cleanup OPTIONS]
 | `open` | After build, open the HTML in your default browser (`open` on macOS, `start` on Windows, `xdg-open` on Linux). |
 | `cleanup` | Delete the intermediate `REPORT_1.log`, `REPORT_2.log`, … (and `.smcl`) files generated for each `wd`/`button`/`graphbutton` block. PNG/JPG graph files are kept (the HTML references them), and so is a `REPORT.log` of your own. |
 | `replace` | Not needed: `webdoc2` always passes `replace` to `webdoc do`, so rebuilding over an existing report works. |
-| other | Any other option is passed through to `webdoc do` unchanged (e.g. `grdir()`, `cd`). `logall` is rejected with r(198): it would wrap `wdinit` and the other webdoc2 commands in stlog sections, which stopped every build with r(499). |
+| other | Any other option is passed through to `webdoc do` unchanged (e.g. `grdir()`, `cd`). `logall` stops with r(198), because it would wrap `wdinit` and the other webdoc2 commands in stlog sections. |
 
 A relative `wdinit` name is relative to Stata's working directory, not to the do-file: `webdoc2 sub/report.do` run from the parent folder writes `report.html` in the parent folder. Build from the do-file's folder, or add webdoc's `cd` option (`webdoc2 sub/report.do, cd`).
 
@@ -251,16 +252,16 @@ A relative `wdinit` name is relative to Stata's working directory, not to the do
 
 ## Gotchas (memorize these; otherwise your do-file is misparsed without warning)
 
-These are the lessons from building real reports with `webdoc2`. The help file documents them too; the highlights:
+These are the lessons from building real reports with `webdoc2`. Some of these are in the help file too:
 
 1. **Heading slugs are ASCII only.** `wputh1 Résumé` gets `id="r-sum"`: accented letters are dropped. For such headings, write the tag yourself with `webdoc put <h1 id="resume">Résumé</h1>`.
 2. **`button … buttonclose` RUNS the code between them.** It does not just *show* it. To display a sample command in docs, use `webdoc put` with `<pre>` HTML, or escape the command.
 3. **Don't put `/*` inside any `wput` / `wputh*` text.** Stata reads `/*` as the start of a block comment and treats the rest of the do‑file as a comment. Use HTML entities (`&#42;`) or rephrase.
-4. **Compound quotes inside logged blocks are fine since 1.1.6.** Before, a long command with `` `"..."' `` that wrapped across lines in the log made the post-build scrub fail with r(132).
+4. **Compound quotes (`` `"..."' ``) are fine inside logged blocks,** also when a long command wraps across lines in the log.
 5. **Apostrophes in possessives** (`Radyakin's`) terminate macro references mid-string. Phrase as "by X" or use `&#39;`.
 6. **`wdnavbar*` and `wdwidth` go OUTSIDE any `wd`/`button` block.** They emit HTML structure; the logger interprets them as Stata commands inside a stlog.
 7. **`else` must be on the same physical line as the preceding `}`.** Standalone `else if` lines silently fall through inside `webdoc do`.
-8. **`wd` takes `webdoc stlog` options, but not `nooutput`, `nodo`, `cmdlog`, or `dosave`.** `webdoc do` applies those only to literal `webdoc stlog` lines it finds when scanning the do-file, so before 1.1.5 `wd, nooutput` published the output anyway. `wd` now stops with r(198); write `webdoc stlog, nooutput` … `webdoc stlog close` for such sections.
+8. **`wd` takes `webdoc stlog` options, but not `nooutput`, `nodo`, `cmdlog`, or `dosave`.** `webdoc do` applies those only to literal `webdoc stlog` lines it finds when scanning the do-file, so `wd` stops with r(198) when you give it one of them. Write `webdoc stlog, nooutput` … `webdoc stlog close` for such sections.
 9. **Same-origin policy for iframes.** When you open the HTML via `file://`, iframes can only load files from the *same directory*. Either co-locate the iframe target with the report, or serve the directory with `python3 -m http.server`.
 
 ---
@@ -269,7 +270,7 @@ These are the lessons from building real reports with `webdoc2`. The help file d
 
 **`wdinit: header.html not found ... built-in header (_webdoc2_header.ado) is not installed`**
 
-Since 1.1.5 this appears only when `_webdoc2_header.ado` is missing too (for example after copying files by hand). Check:
+This appears only when `_webdoc2_header.ado` is missing too (for example after copying files by hand). Check:
 
 ```stata
 which webdoc2
@@ -292,17 +293,18 @@ Open the rendered HTML, open the browser's JS console (`Cmd-Option-J` in Chrome 
 
 **My `webdoc` updated and now everything breaks.**
 
-`webdoc2` calls into `webdoc` internals. Pin to the version of `webdoc` that was current when you installed `webdoc2`, or open an issue with the `webdoc` version string from `which webdoc`.
+`webdoc2` calls into `webdoc` internals. Go back to a copy of the `webdoc.ado` that worked, or open an issue with the `webdoc` version string from `which webdoc`.
 
 
-Example site it produces is here: [https://ericabooth.github.io/Webdoc2_Example_Site/](https://ericabooth.github.io/Webdoc2_Example_Site/)
+An example site built with `webdoc2`: <https://ericabooth.github.io/Webdoc2_Example_Site/>
+
 ---
 
 ## Version history
 
-- **1.1.6** (2026-11-09): `webdoc2` parses `replace` as an option instead of deleting the word from every option (`grdir(replacefigs)` became `grdir(figs)`); `webdoc2 help` checks the environment and returns 0 instead of ending with r(198); a report next to a do-file run from another folder is no longer emptied and deleted; `cleanup` no longer erases `REPORT.log`, which webdoc never writes; a wrapped compound-quoted command no longer fails the build with r(132); `open` uses the absolute path and expands `~`; quoted names and labels in `wdinit`, `wdnavbar`, `wdnavitem`, `wdnavdropdown`, `wdnavdropdownitem`, and `wdtoc` lose their quotes; a bare `wdinit` works; each accordion gets its own id; `wgraph` passes the graph name to `webdoc graph`.
-- **1.1.5** (2026-11-09): `wdimg` width() and alt() reach the HTML; `wd` rejects `nooutput`, `nodo`, `cmdlog`, and `dosave` (it silently ignored them, publishing output meant to be hidden); `webdoc2, logall` stops with a clear message instead of r(499); `wdinit` no longer leaks a file handle per build (r(3611) after 48 builds in one session), falls back to a built-in header when `header.html` was not installed, and accepts absolute and `~/` paths in `headerfile()`.
-- **1.1.4** (2026-11-08): `wdnavbar` brandhref() is accepted.
+- **1.1.6** (2026-11-09): `webdoc2 help` checks the setup and then opens the help file. `wdinit` works without a name, names and labels may be typed in quotes, `wgraph` accepts a graph name, `open` accepts `~/` paths, and `cleanup` deletes only the numbered log files that `webdoc` writes.
+- **1.1.5** (2026-11-09): `wdinit` uses a built-in header when `header.html` is not installed, and `headerfile()` accepts absolute and `~/` paths. `wdimg` writes `width()` and `alt()` to the HTML. `wd` now stops when it is given `nooutput`, `nodo`, `cmdlog`, or `dosave` (earlier versions showed the output; `webdoc stlog, nooutput` hides it).
+- **1.1.4** (2026-11-08): `wdnavbar` accepts `brandhref()`.
 
 ---
 

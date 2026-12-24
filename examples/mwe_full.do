@@ -8,21 +8,20 @@
 *          wd/wdclose (inline log),
 *          button/buttonclose (collapsible code),
 *          graphbutton/graphbuttonclose + wgraph,
-*          wdimg, wdlist + wditem + wdlistend,
+*          wdlist + wditem + wdlistend,
 *          wditemize, wdenumerate,
 *          wdwidth.
 *
 * House rules (memorize -- these silently misparse otherwise):
-*   1. wdinit name        -- bare name, NOT quoted
-*   2. Inside button blocks use plain "" quotes, not compound quotes
-*   3. Do not put slash-star inside any wput / wputh text (Stata reads
+*   1. Do not put slash-star inside any wput / wputh text (Stata reads
 *      it as the start of a block comment and swallows the rest)
-*   4. wdnavbar* and wdwidth go OUTSIDE any wd/button block
+*   2. wdnavbar* and wdwidth go OUTSIDE any wd/button block
 *--------------------------------------------------------------------*
 
 wdinit mwe_full, replace
 
-* Page width (default is 90% -- tweak if you have wide tables/graphs)
+* Width of Bootstrap .container blocks (default 90%). This page has no such
+* block, so the line only shows the syntax.
 wdwidth 1100px
 
 * ── 1. Navbar with dropdown + external link ────────────────────────────
@@ -101,13 +100,13 @@ wput  button / buttonclose -- run code, output in a collapsible panel
 wput  graphbutton / graphbuttonclose -- same but for graphs (pair with wgraph)
 
 wputh2 Navigation
-wput  wdnavbar BRAND / wdnavbarclose -- responsive sticky navbar
+wput  wdnavbar BRAND / wdnavbarclose -- responsive navbar
 wput  wdnavitem LABEL, href(URL) -- top-level external link
 wput  wdnavdropdown LABEL -- dropdown menu for in-page anchors
 
 wputh2 Layout
 wput  wdtoc TITLE, depth(N) -- in-page table of contents
-wput  wdwidth 90% -- override the page content width
+wput  wdwidth 90% -- set the width of Bootstrap .container blocks
 wput  wdimg PATH, caption(TEXT) -- image with optional figure caption
 wput  wdiframe SRC, height(H) -- iframe (dashboards, sub-reports)
 

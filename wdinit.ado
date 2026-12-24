@@ -1,18 +1,12 @@
 *! wdinit - webdoc init with Bootstrap 5 header injection
 *! version 1.1.6 20261109 Eric Booth (part of webdoc2)
-*!          Default: finds header.html in adopath / working directory.
-*!          Custom:  wdinit myfile, replace headerfile("mytheme.html")
-*! 2026-11-09 (webdoc2 1.1.5): built-in header fallback when header.html is
-*!   not installed; headerfile() accepts absolute and ~ paths; the stray
-*!   auto-init document's file handle is closed (no more r(3611) after 48
-*!   builds in one session).
-*! 2026-11-09 (webdoc2 1.1.6): outer quotes on the document name are removed
-*!   (wdinit "report" made a file named "report".html); a bare wdinit keeps
-*!   webdoc's default document (<dofile>.html) instead of failing with r(198);
-*!   $webdoc2htmlpath is webdoc's absolute ${WebDoc_docname}, so a relative
-*!   subfolder name or a cd inside the do-file no longer misleads webdoc2;
-*!   the rerun note is not shown when webdoc2 runs the build (it passes
-*!   replace).
+*          Default: header.html in the working directory or on the adopath,
+*                   else the built-in header in _webdoc2_header.ado.
+*          Custom:  wdinit myfile, replace headerfile("mytheme.html")
+*                   (an absolute, relative, or ~ path, or a name on the adopath)
+*          The document name may be typed in quotes. Without a name, wdinit
+*          keeps webdoc's default document (<dofile>.html). The global
+*          webdoc2htmlpath holds the absolute path of the document.
 *cap program drop wdinit
 program define wdinit
 version 14

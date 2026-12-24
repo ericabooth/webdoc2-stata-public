@@ -1,11 +1,10 @@
 *! wd - open a webdoc stlog section (close it with wdclose)
-*! 2026-11-09 (webdoc2 1.1.5): -webdoc do- applies nooutput, nodo, cmdlog and
-*!   dosave only to literal "webdoc stlog" lines it finds when it scans the
-*!   do-file (it inserts -set output inform- and friends around them). It
-*!   never sees wd, so wd, nooutput used to publish the output it was asked
-*!   to hide. A program cannot do the same itself: Stata restores -set
-*!   output- when the program that set it ends. wd now rejects those options
-*!   (and a nooutput default set on wdinit/webdoc init) with r(198).
+* -webdoc do- applies nooutput, nodo, cmdlog and dosave only to literal
+* "webdoc stlog" lines that it finds when it scans the do-file (it inserts
+* -set output inform- and friends around them). It never sees wd, and a
+* program cannot do the same itself, because Stata restores -set output-
+* when the program that set it ends. wd therefore rejects those options (and
+* a nooutput default set on wdinit/webdoc init) with r(198).
 *cap program drop wd
 program define  wd
 version 14

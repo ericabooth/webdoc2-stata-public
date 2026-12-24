@@ -68,7 +68,7 @@ will use) and display this help file:
 
 {phang2}{cmd:wdtoc} [{it:title}] [{cmd:,} {cmd:id(}{it:string}{cmd:)} {cmd:center} {cmd:indent(}{it:spec}{cmd:)} {cmd:depth(}{it:#}{cmd:)}] {hline 2} Insert an auto-generated in-page table of contents{p_end}
 
-{phang2}{cmd:wdwidth} [{it:width}] {hline 2} Set page content width (default: {cmd:90%}). Any CSS value accepted: {cmd:80%}, {cmd:1200px}, {cmd:100%}, etc.{p_end}
+{phang2}{cmd:wdwidth} [{it:width}] {hline 2} Set the width of Bootstrap {cmd:.container} blocks (default: {cmd:90%}). Any CSS value accepted: {cmd:80%}, {cmd:1200px}, {cmd:100%}, etc.{p_end}
 
 {phang2}{cmd:wdiframe} {it:src} [{cmd:,} {cmd:width()} {cmd:height()} {cmd:class()} {cmd:border}] {hline 2} Embed an iframe (Sparkta dashboards, external pages, sub-reports){p_end}
 
@@ -108,8 +108,8 @@ and a log of your own named {cmd:report.log} are untouched.{p_end}
 works.{p_end}
 {p2col:{it:other options}}Other {cmd:webdoc do} options pass through
 unchanged (e.g. {cmd:grdir()}, {cmd:cd}, {cmd:nodo}). {cmd:logall} is not supported and
-stops with r(198): it wraps {cmd:wdinit} and the other webdoc2 commands in
-stlog sections, which makes {cmd:webdoc init} fail with r(499).{p_end}
+stops with r(198): it would wrap {cmd:wdinit} and the other webdoc2 commands
+in stlog sections, where {cmd:webdoc init} is not allowed.{p_end}
 {p2colreset}{...}
 
 {pstd}
@@ -118,8 +118,7 @@ Stata's working directory, not to the do-file. {cmd:webdoc2 sub/report.do}
 run from the parent folder therefore writes the report in the parent folder.
 Run the build from the do-file's folder, or add {cmd:webdoc}'s {cmd:cd}
 option ({cmd:webdoc2 sub/report.do, cd}) to build in the do-file's folder.
-Since 1.1.6 a report from an earlier build that is in the do-file's folder is
-kept; before, it was emptied and deleted.
+A report from an earlier build that is in the do-file's folder is kept.
 
 
 {marker subcommands}{...}
@@ -206,9 +205,10 @@ For unique custom ids, write the {cmd:<h?>} tag yourself with {cmd:webdoc put}.
 {phang}{bf:Bootstrap 5 Navbar}
 
 {phang2}
-{cmd:wdnavbar} / {cmd:wdnavbarclose}: Opens and closes a responsive sticky
+{cmd:wdnavbar} / {cmd:wdnavbarclose}: Opens and closes a responsive
 navigation bar. Brand names may be quoted or unquoted. Place outside any
-stlog block.
+stlog block. To keep the bar in view while the reader scrolls, use
+{cmd:bg(bg-dark sticky-top)}.
 
 {phang2}
 The recommended pattern: use {cmd:wdnavdropdown} for in-page anchor links
@@ -219,8 +219,8 @@ subpages or external URLs.
 {cmd:wdnavbar} options:
 
 {p2colset 9 26 26 2}
-{p2col:{cmd:color()}}Navbar text scheme. Default: {cmd:navbar-dark}.{p_end}
-{p2col:{cmd:bg()}}Background class. Default: {cmd:bg-dark}. Others: {cmd:bg-primary}, {cmd:bg-light}.{p_end}
+{p2col:{cmd:color()}}Navbar text class. Default: {cmd:navbar-dark}. The bundled header draws the links white with any class.{p_end}
+{p2col:{cmd:bg()}}Extra classes for the bar. Default: {cmd:bg-dark}. The bundled header sets the bar color; to change it, edit {cmd:--wd-primary} in your own {cmd:header.html}.{p_end}
 {p2col:{cmd:brandhref()}}Brand link URL. Default: {cmd:#}.{p_end}
 {p2col:{cmd:id()}}Collapse div ID. Default: {cmd:mainNavbar}. Change when using multiple navbars.{p_end}
 {p2colreset}{...}
@@ -276,13 +276,17 @@ Examples:{break}
 {cmd:wdtoc Outline, indent(2em) depth(4)}{break}
 {cmd:wdtoc} {space 2}(defaults: title {cmd:Contents}, depth {cmd:3}, left-aligned)
 
-{phang}{bf:Page Width}
+{phang}{bf:Width of Container Blocks}
 
 {phang2}
 {cmd:wdwidth} writes a short {cmd:<style>} block that overrides the
 {cmd:--wd-page-width} CSS variable. The default (set in {cmd:header.html}) is
-{cmd:90%}. Call {cmd:wdwidth} anywhere outside a stlog block to change the
-width for the rest of the page. Any CSS length is accepted.
+{cmd:90%}. The variable sets the width of Bootstrap {cmd:.container} blocks
+only; text outside such a block is not affected. Open a block with
+{cmd:webdoc put <div class="container">} and close it with
+{cmd:webdoc put </div>}. Call {cmd:wdwidth} anywhere outside a stlog block.
+The setting applies to the whole page, wherever you call it. Any CSS length
+is accepted.
 
 {phang2}
 Examples:{break}
@@ -357,11 +361,10 @@ you want dashboards on Desktop / Documents / elsewhere and a report stored
 in another folder.
 
 {phang2}
-{bf:Symptom of the bug:} the iframe in your rendered HTML has an empty
-{cmd:src}, malformed {cmd:src=""path""} (two quotes from passing a quoted
-positional arg into wdiframe; fixed in v1.1.3), or a 404-like blank panel.
-Open the rendered HTML in a browser and check the JavaScript console
-({cmd:Cmd-Option-J} in Chrome on Mac) for the underlying error.
+{bf:If an iframe is blank:} open the rendered HTML in a browser and read the
+JavaScript console ({cmd:Cmd-Option-J} in Chrome on Mac). Then check that the
+{cmd:src} attribute of the iframe names the right file and that the file is in
+the report's folder.
 
 {phang2}
 {cmd:wdimg}: Insert a static image. Without {cmd:caption()}, emits a plain
@@ -428,10 +431,20 @@ Example:
 {title:Installation}
 
 {pstd}
-{cmd:net install webdoc2} is enough: {cmd:wdinit}
-uses the built-in header when {cmd:header.html} is not installed.
-{cmd:net install} does not copy {cmd:header.html} (an ancillary file); to get
-an editable copy for a custom theme, run {cmd:net get webdoc2}, which places it in the working directory.
+{cmd:webdoc2} requires Stata 14 or newer and {cmd:webdoc} from SSC
+({cmd:ssc install webdoc}). Install {cmd:webdoc2} from GitHub:
+
+{phang2}{cmd:. net install webdoc2, from("https://raw.githubusercontent.com/ericabooth/webdoc2-stata-public/main/") replace}{p_end}
+
+{pstd}
+This is enough: {cmd:wdinit} uses the built-in header when
+{cmd:header.html} is not installed. {cmd:net install} does not copy
+{cmd:header.html} (an ancillary file). To get an editable copy for a custom
+theme, run this line, which places it in the working directory:
+
+{phang2}{cmd:. net get webdoc2, from("https://raw.githubusercontent.com/ericabooth/webdoc2-stata-public/main/")}{p_end}
+
+{pstd}
 A {cmd:header.html} in the working directory or on the adopath takes
 precedence over the built-in copy.
 
@@ -451,10 +464,11 @@ then re-run {cmd:webdoc2}.
 
 {phang}{bf:wdinit: header.html not found ... built-in header is not installed}{p_end}
 {pstd}
-Since version 1.1.5 this appears only when {cmd:_webdoc2_header.ado} is missing
-too, for example after copying the .ado files by hand. Reinstall with
-{cmd:net install webdoc2, replace}, fetch {cmd:header.html} with
-{cmd:net get webdoc2}, or name a theme file:
+This appears only when {cmd:_webdoc2_header.ado} is missing
+too, for example after copying the .ado files by hand. Run the
+{cmd:net install} line under
+{help webdoc2##installation:Installation} again, fetch {cmd:header.html} with
+the {cmd:net get} line there, or name a theme file:
 {cmd:wdinit myfile, replace headerfile("myheader.html")}.
 
 
@@ -507,8 +521,8 @@ Demonstrates: {cmd:wdinit}, navbar with dropdown (in-page links) and top-level
 item (external link), in-page TOC, plain {cmd:wd}/{cmd:wdclose} logging,
 collapsible code ({cmd:button}/{cmd:buttonclose}), collapsible graph
 ({cmd:graphbutton}/{cmd:graphbuttonclose}), bullet lists ({cmd:wdlist}),
-embedded iframe ({cmd:wdiframe}), an inline image ({cmd:wdimg}), page width
-control, and all heading/text helpers. Save as {hi:myreport.do} and run
+embedded iframe ({cmd:wdiframe}), an inline image ({cmd:wdimg}), and all
+heading/text helpers. Save as {hi:myreport.do} and run
 {cmd:webdoc2 myreport.do, open}.
 
 {hline}
@@ -581,13 +595,13 @@ control, and all heading/text helpers. Save as {hi:myreport.do} and run
     wputh1 Help
     wputh2 Initializing
     wput Use wdinit instead of webdoc init for automatic Bootstrap 5 setup.
-    wput Custom theme: wdinit myfile [headerfile(mytheme.html)]
+    wput Custom theme: wdinit myfile [, headerfile(mytheme.html)]
     wputh2 Navigation
     wput wdnavbar brand -- opens a responsive navbar
-    wput wdnavitem label [href() active] -- adds one nav tab
+    wput wdnavitem label [, href() active] -- adds one nav tab
     wput wdnavbarclose -- closes the navbar
     wputh2 Table of Contents
-    wput wdtoc [title] [id() center indent() depth()] -- auto-populated TOC
+    wput wdtoc [title] [, id() center indent() depth()] -- auto-populated TOC
     wputh2 Output types
     wput wd / wdclose -- plain inline stlog section
     wput button / buttonclose -- collapsible code accordion
@@ -615,29 +629,22 @@ floating back-to-top button appears after scrolling down.
 {title:Version history}
 
 {pstd}
-{bf:1.1.6} (09nov2026): {cmd:webdoc2} parses {cmd:replace} as an option
-instead of deleting the word from every option (grdir(replacefigs) became
-grdir(figs)); {cmd:webdoc2 help} checks the environment and returns 0
-instead of listing every program and ending with r(198); a report next to a
-do-file run from another folder is no longer emptied and deleted;
-{cmd:cleanup} no longer erases {it:report}{cmd:.log}, which webdoc never
-writes; a logged command with compound quotes that wraps across lines no
-longer fails the build with r(132); {cmd:open} uses the absolute path and
-expands {cmd:~}; quoted names and labels in {cmd:wdinit}, {cmd:wdnavbar},
-{cmd:wdnavitem}, {cmd:wdnavdropdown}, {cmd:wdnavdropdownitem}, and
-{cmd:wdtoc} lose their quotes; a bare {cmd:wdinit} works; each accordion
-gets its own id; {cmd:wgraph} passes the graph name to {cmd:webdoc graph}.{p_end}
+{bf:1.1.6} (09nov2026): {cmd:webdoc2 help} checks the setup and then opens the
+help file. {cmd:wdinit} works without a name, names and labels may be typed in
+quotes, {cmd:wgraph} accepts a graph name, {cmd:open} accepts {cmd:~/} paths,
+and {cmd:cleanup} deletes only the numbered log files that {cmd:webdoc}
+writes.{p_end}
 
 {pstd}
-{bf:1.1.5} (09nov2026): {cmd:wdimg} width() and alt() reach the HTML;
-{cmd:wd} rejects nooutput, nodo, cmdlog, and dosave (which it silently
-ignored, publishing output meant to be hidden); {cmd:webdoc2, logall} is rejected with a
-clear message instead of r(499); {cmd:wdinit} no longer leaks a file handle
-per build (r(3611) after 48 builds in one session), falls back to a built-in
-header when {cmd:header.html} was not installed, and accepts absolute and
-{cmd:~/} paths in headerfile().{p_end}
+{bf:1.1.5} (09nov2026): {cmd:wdinit} uses a built-in header when
+{cmd:header.html} is not installed, and {cmd:headerfile()} accepts absolute and
+{cmd:~/} paths. {cmd:wdimg} writes {cmd:width()} and {cmd:alt()} to the HTML.
+{cmd:wd} now stops when it is given {cmd:nooutput}, {cmd:nodo}, {cmd:cmdlog}, or
+{cmd:dosave} (earlier versions showed the output;
+{cmd:webdoc stlog, nooutput} hides it).{p_end}
+
 {pstd}
-{bf:1.1.4} (08nov2026): {cmd:wdnavbar} brandhref() is accepted.{p_end}
+{bf:1.1.4} (08nov2026): {cmd:wdnavbar} accepts {cmd:brandhref()}.{p_end}
 
 
 {title:Companion book}
@@ -656,7 +663,7 @@ Booth, E. A., and E. Teas.  January 2027.
 {title:Author}
 
 {pstd}
-Eric A. Booth{break}
+Eric A. Booth, Sr Researcher{break}
 Texas 2036{break}
 Email: {browse "mailto:eric.a.booth@gmail.com":eric.a.booth@gmail.com}{break}
 GitHub: {browse "https://www.github.com/ericabooth":www.github.com/ericabooth}

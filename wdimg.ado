@@ -1,5 +1,4 @@
 *! wdimg - Insert an image, optionally with a caption.
-*! 2026-11-09 (webdoc2 1.1.5): width() and alt() reach the HTML again.
 *!
 *!         Usage:  wdimg {it:path} [, width() alt() caption()]
 *!         or:     wdimg, src({it:path}) [...]
