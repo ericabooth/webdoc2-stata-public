@@ -32,7 +32,7 @@ That's a complete, navigable HTML report. Run `webdoc2 quickstart.do, open` and 
 
 ---
 
-<img width="720" height="405" alt="Slide1" src="https://github.com/user-attachments/assets/91a8c759-0048-48d9-abfc-0d7b91580025" />
+<img width="720" height="405" alt="webdoc2 turns a Stata do-file into a website without HTML: a short sample do-file beside the report page it makes" src="https://github.com/user-attachments/assets/91a8c759-0048-48d9-abfc-0d7b91580025" />
 
 ## Why you'd reach for this
 
@@ -46,7 +46,7 @@ That's a complete, navigable HTML report. Run `webdoc2 quickstart.do, open` and 
 
 ---
 
-<img width="720" height="405" alt="Slide2" src="https://github.com/user-attachments/assets/90835d58-5f33-4c3a-a58b-1888ba817583" />
+<img width="720" height="405" alt="What webdoc2 builds: multi-page sites, a table of contents in each page, searchable tables, and captioned Stata graphs" src="https://github.com/user-attachments/assets/90835d58-5f33-4c3a-a58b-1888ba817583" />
 
 ## Installation
 
