@@ -103,7 +103,7 @@ which webdoc2
 help webdoc2
 ```
 
-If `ado uninstall webdoc2` stops because the name matches more than one package, Stata has recorded the package twice. Run `adoupdate webdoc2`, which removes the older record, and try again.
+If `ado uninstall webdoc2` stops because the name matches more than one package, Stata has recorded the package twice, for example once from GitHub and once from a folder. Type `ado dir webdoc2` to see each entry's number, uninstall the first with `ado uninstall [1]` (use the number shown), and then list and uninstall the other.
 
 ### Manual install (no internet)
 
@@ -258,9 +258,9 @@ These are the lessons from building real reports with `webdoc2`. Some of these a
 2. **`button … buttonclose` RUNS the code between them.** It does not just *show* it. To display a sample command in docs, use `webdoc put` with `<pre>` HTML, or escape the command.
 3. **Don't put `/*` inside any `wput` / `wputh*` text.** Stata reads `/*` as the start of a block comment and treats the rest of the do‑file as a comment. Use HTML entities (`&#42;`) or rephrase.
 4. **Compound quotes (`` `"..."' ``) are fine inside logged blocks,** also when a long command wraps across lines in the log.
-5. **Apostrophes in possessives** (`Radyakin's`) terminate macro references mid-string. Phrase as "by X" or use `&#39;`.
+5. **A left single quote starts a macro name.** ``wput use `name' here`` prints "use here", because Stata replaces `` `name' `` with the macro's contents. Use `&#96;` for the character. An apostrophe on its own (`Radyakin's`) is fine.
 6. **`wdnavbar*` and `wdwidth` go OUTSIDE any `wd`/`button` block.** They emit HTML structure; the logger interprets them as Stata commands inside a stlog.
-7. **`else` must be on the same physical line as the preceding `}`.** Standalone `else if` lines silently fall through inside `webdoc do`.
+7. **`else` starts a line of its own.** `} else {` stops the build with "code follows on the same line as close brace", r(198), as in any do-file.
 8. **`wd` takes `webdoc stlog` options, but not `nooutput`, `nodo`, `cmdlog`, or `dosave`.** `webdoc do` applies those only to literal `webdoc stlog` lines it finds when scanning the do-file, so `wd` stops with r(198) when you give it one of them. Write `webdoc stlog, nooutput` … `webdoc stlog close` for such sections.
 9. **Same-origin policy for iframes.** When you open the HTML via `file://`, iframes can only load files from the *same directory*. Either co-locate the iframe target with the report, or serve the directory with `python3 -m http.server`.
 
@@ -283,9 +283,9 @@ Reinstall with `net install webdoc2, ... replace`, fetch `header.html` with `net
 
 A stale tempfile from a prior crashed build. Copy the full path from the error, run `rm "paste_path_here"` in Stata, re-run `webdoc2`.
 
-**`invalid syntax` after `buttonclose` / `wdclose` etc.**
+**`webdoc stlog not allowed within stlog section`, r(499)**
 
-Almost always (a) an unclosed `wd`/`button`/`graphbutton`, or (b) a leftover `else` on its own line. See the gotchas list. `webdoc2 help` checks that `webdoc` and the header are found.
+A `wd`, `button`, or `graphbutton` above that line was not closed. Add `wdclose`, `buttonclose`, or `graphbuttonclose`. `webdoc2 help` checks that `webdoc` and the header are found.
 
 **The HTML built but the iframe is blank.**
 

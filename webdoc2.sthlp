@@ -523,7 +523,8 @@ collapsible code ({cmd:button}/{cmd:buttonclose}), collapsible graph
 ({cmd:graphbutton}/{cmd:graphbuttonclose}), bullet lists ({cmd:wdlist}),
 embedded iframe ({cmd:wdiframe}), an inline image ({cmd:wdimg}), and all
 heading/text helpers. Save as {hi:myreport.do} and run
-{cmd:webdoc2 myreport.do, open}.
+{cmd:webdoc2 myreport.do, open}. {cmd:logo.png} and {cmd:testsparkta.html} stand
+for your own picture and page; replace the names or delete those two lines.
 
 {hline}
 {cmd}
