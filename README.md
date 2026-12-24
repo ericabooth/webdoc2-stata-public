@@ -1,6 +1,6 @@
 # webdoc2
 
-**A Bootstrap‑5 reporting wrapper for Ben Jann's [`webdoc`](https://ideas.repec.org/c/boc/bocode/s458530.html): it turns a Stata do‑file into a full HTML report without writing HTML. This program builds heavily on Ben Jann's Stata programming; see [https://github.com/benjann](https://github.com/benjann)**
+**A Bootstrap‑5 reporting wrapper for Ben Jann's [`webdoc`](https://ideas.repec.org/c/boc/bocode/s458209.html): it turns a Stata do‑file into a full HTML report without writing HTML. This program builds heavily on Ben Jann's Stata programming; see [https://github.com/benjann](https://github.com/benjann)**
 
 `webdoc2` is a thin layer of conveniences on top of `webdoc`. You keep writing Stata. `webdoc2` gives you short, semantic commands (`wputh1`, `button`, `graphbutton`, `wdnavbar`, `wdtoc`, …) that compile to a polished, responsive, Bootstrap‑5‑themed HTML document with collapsible code panels, an in‑page table of contents, a navbar with anchor‑linked dropdowns, captioned figures, and embedded iframes.
 
@@ -40,7 +40,7 @@ That's a complete, navigable HTML report. Run `webdoc2 quickstart.do, open` and 
 - **Click-to-expand code and graph panels.** `button`/`buttonclose` and `graphbutton`/`graphbuttonclose` wrap any logged block in a Bootstrap accordion. Readers see your narrative; they click to dig into the code.
 - **Auto-anchored headings and TOC.** `wputh1 Summary Statistics` emits `<h1 id="summary-statistics">…</h1>` and JavaScript fills a `wdtoc` placeholder with links to every heading on the page, so you set no `id` by hand.
 - **Responsive Bootstrap-5 navbar.** `wdnavbar` + `wdnavdropdown` give you a navbar with dropdown menus to in-page anchors and top-level external links. You write the structure in 5 lines, with no HTML.
-- **Embed dashboards.** `wdiframe sparkta_dashboard.html, height(800px)` drops an interactive dashboard into the report. It works with [`sparkta`](https://ideas.repec.org/c/boc/bocode/s459167.html) and `statashiny`.
+- **Embed dashboards.** `wdiframe sparkta_dashboard.html, height(800px)` drops an interactive dashboard into the report. It works with [`sparkta`](https://ideas.repec.org/c/boc/bocode/s459646.html) and `statashiny`.
 - **Reproducible by default.** Every report is built by re-running the do-file. Numbers, figures, and panel contents always match the code that produced them.
 - **One command to build + open + clean up.** `webdoc2 myreport.do, open cleanup` runs the do-file, scrubs the intermediate logs, and opens the HTML in your default browser.
 
