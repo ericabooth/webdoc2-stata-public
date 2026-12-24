@@ -650,7 +650,7 @@ writes.{p_end}
 {title:Companion book}
 
 {pstd}
-{cmd:webdoc2} is used in Chapter 12 of:{p_end}
+{cmd:webdoc2} is used in Chapters 2 and 12 of:{p_end}
 
 {phang}
 Booth, E. A., and E. Teas.  January 2027.

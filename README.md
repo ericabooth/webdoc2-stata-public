@@ -318,7 +318,7 @@ The Bootstrap‑5 theme draws from the upstream Bootstrap CDN and a small amount
 
 ## Companion book
 
-`webdoc2` is used in Chapter 12 of:
+`webdoc2` is used in Chapters 2 and 12 of:
 
 Booth, E. A., and E. Teas. January 2027. *Applied Program Evaluation Using Stata:
 A Practical Workflow from Data to Deliverables*. Austin, TX: Applied Evidence Press.
