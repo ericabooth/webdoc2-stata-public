@@ -210,7 +210,7 @@ See [examples/mwe_full.do](examples/mwe_full.do) for a longer example that uses 
 
 | Command | What it emits |
 | --- | --- |
-| `wdinit [NAME] [, replace headerfile(PATH) webdoc-init-options]` | Open a report (Bootstrap‑5 header injected). Quote a name with spaces. Without a name the report is `DOFILE.html`. |
+| `wdinit [NAME] [, replace title(TEXT) headerfile(PATH) webdoc-init-options]` | Open a report (Bootstrap‑5 header injected). Quote a name with spaces. Without a name the report is `DOFILE.html`. `title()` names the browser tab. |
 | `webdoc close` | Close and write the HTML. (Last line of every do‑file.) |
 | `wput TEXT` | `<p>TEXT</p>` |
 | `wputh1 TEXT` / `wputh2` / `wputh3` | `<h1 id="auto-slug">TEXT</h1>`; the `id` is auto-derived from the text |
@@ -302,6 +302,7 @@ An example site built with `webdoc2`: <https://ericabooth.github.io/Webdoc2_Exam
 
 ## Version history
 
+- **1.1.7** (2026-12-25): `wdinit` accepts `title()` for the browser tab, and a long `wdnavbar` menu continues on a second row.
 - **1.1.6** (2026-11-09): `webdoc2 help` checks the setup and then opens the help file. `wdinit` works without a name, names and labels may be typed in quotes, `wgraph` accepts a graph name, `open` accepts `~/` paths, and `cleanup` deletes only the numbered log files that `webdoc` writes.
 - **1.1.5** (2026-11-09): `wdinit` uses a built-in header when `header.html` is not installed, and `headerfile()` accepts absolute and `~/` paths. `wdimg` writes `width()` and `alt()` to the HTML. `wd` now stops when it is given `nooutput`, `nodo`, `cmdlog`, or `dosave` (earlier versions showed the output; `webdoc stlog, nooutput` hides it).
 - **1.1.4** (2026-11-08): `wdnavbar` accepts `brandhref()`.

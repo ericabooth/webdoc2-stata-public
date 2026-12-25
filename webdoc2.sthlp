@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 1.1.6 09nov2026 Author: Eric Booth}{...}
+{* *! version 1.1.7 25dec2026 Author: Eric Booth}{...}
 {vieweralsosee "[P] webdoc" "help webdoc"}{...}
 {viewerjumpto "Syntax" "webdoc2##syntax"}{...}
 {viewerjumpto "Description" "webdoc2##description"}{...}
@@ -41,7 +41,7 @@ will use) and display this help file:
 {pstd}
 {bf:Custom Subcommands (used inside your do-file):}
 
-{phang2}{cmd:wdinit} [{it:filename}] [{cmd:,} {cmd:headerfile(}{it:path}{cmd:)} {it:webdoc_init_options}] {hline 2} Initialize a report with Bootstrap 5 (replaces {cmd:webdoc init}); without {it:filename} the report is {it:dofile}{cmd:.html}{p_end}
+{phang2}{cmd:wdinit} [{it:filename}] [{cmd:,} {cmd:title(}{it:text}{cmd:)} {cmd:headerfile(}{it:path}{cmd:)} {it:webdoc_init_options}] {hline 2} Initialize a report with Bootstrap 5 (replaces {cmd:webdoc init}); without {it:filename} the report is {it:dofile}{cmd:.html}{p_end}
 
 {phang2}{cmd:wd} [{it:name}] [{cmd:,} {it:options}] {hline 2} Open a webdoc stlog (alias for {cmd:webdoc stlog}; {cmd:nooutput}, {cmd:nodo}, {cmd:cmdlog}, {cmd:dosave} not allowed){p_end}
 {phang2}{cmd:wdclose} {hline 2} Close a webdoc stlog (alias for {cmd:webdoc stlog close}){p_end}
@@ -139,6 +139,8 @@ name with spaces). Without a name, the report keeps {cmd:webdoc do}'s default
 name, the do-file's name with {cmd:.html}.
 
 {p2colset 9 30 30 2}
+{p2col:{cmd:title(}{it:text}{cmd:)}}Title shown in the browser tab and in search
+results. Default: the name of the document.{p_end}
 {p2col:{cmd:headerfile(}{it:path}{cmd:)}}Path to a custom header file:
 absolute, relative to the working directory, starting with {cmd:~/} (your
 home folder), or a file name on the adopath.
@@ -628,6 +630,10 @@ floating back-to-top button appears after scrolling down.
 
 {marker history}{...}
 {title:Version history}
+
+{pstd}
+{bf:1.1.7} (25dec2026): {cmd:wdinit} accepts {cmd:title()} for the browser tab,
+and a long {cmd:wdnavbar} menu continues on a second row.{p_end}
 
 {pstd}
 {bf:1.1.6} (09nov2026): {cmd:webdoc2 help} checks the setup and then opens the

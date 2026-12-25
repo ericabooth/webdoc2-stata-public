@@ -15,5 +15,6 @@ webdoc put <nav class="navbar navbar-expand-lg `color' `bg' mb-4">
 webdoc put <div class="container-fluid">
 webdoc put <a class="navbar-brand" href="`brandhref'">`anything'</a>
 webdoc put <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#`id'" aria-controls="`id'" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
-webdoc put <div class="collapse navbar-collapse" id="`id'"><ul class="navbar-nav me-auto mb-2 mb-lg-0">
+* flex-wrap: a long menu continues on a second row (1.1.7)
+webdoc put <div class="collapse navbar-collapse" id="`id'"><ul class="navbar-nav flex-wrap me-auto mb-2 mb-lg-0">
 end

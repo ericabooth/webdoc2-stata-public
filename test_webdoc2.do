@@ -1,5 +1,5 @@
 *==============================================================================*
-* test_webdoc2.do -- battery for webdoc2 v1.1.6
+* test_webdoc2.do -- battery for webdoc2 v1.1.7
 * Run:  stata-mp -b do test_webdoc2.do ["/path/to/pkg"]
 * Requires Ben Jann's webdoc (ssc install webdoc), which webdoc2 wraps.
 * webdoc commands act only while -webdoc do- is processing a do-file, so the
@@ -346,6 +346,28 @@ confirm new file "`site'/out/cdtest_1.log"
 capture noisily webdoc2 help
 assert _rc == 0
 di as res "TEST 18 OK: cleanup finds out/cdtest after cd; webdoc2 help returns 0"
+
+*--- (19) title() names the browser tab; the menu wraps (1.1.7) --------------
+file open h using "tt.do", write replace
+file write h `"wdinit tt, replace title("Prices, wages, and rents")"' _n "wdnavbar Demo" _n "wdnavitem One, href(#one)" _n "wdnavbarclose" _n "wput hello" _n "webdoc close" _n
+file close h
+webdoc2 tt.do
+local html = fileread("`site'/tt.html")
+assert strpos(`"`html'"', "<title>Prices, wages, and rents</title>") > 0
+assert strpos(`"`html'"', "navbar-nav flex-wrap") > 0
+file open h using "tt2.do", write replace
+file write h "wdinit, title(Bare title)" _n "wput hello" _n "webdoc close" _n
+file close h
+webdoc2 tt2.do
+local html = fileread("`site'/tt2.html")
+assert strpos(`"`html'"', "<title>Bare title</title>") > 0
+file open h using "tt3.do", write replace
+file write h "wdinit tt3, replace" _n "wput hello" _n "webdoc close" _n
+file close h
+webdoc2 tt3.do
+local html = fileread("`site'/tt3.html")
+assert strpos(`"`html'"', "<title>tt3.html</title>") > 0
+di as res "TEST 19 OK: title() in named and bare wdinit; default title; wrapping menu"
 
 cd "`wd0'"
 mata: _wd2t_rmtree(st_local("site"))

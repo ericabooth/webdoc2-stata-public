@@ -1,9 +1,11 @@
 *! wdinit - webdoc init with Bootstrap 5 header injection
-*! version 1.1.6 20261109 Eric Booth (part of webdoc2)
+*! version 1.1.7 20261225 Eric Booth (part of webdoc2)
 *          Default: header.html in the working directory or on the adopath,
 *                   else the built-in header in _webdoc2_header.ado.
 *          Custom:  wdinit myfile, replace headerfile("mytheme.html")
 *                   (an absolute, relative, or ~ path, or a name on the adopath)
+*          Title:   wdinit myfile, replace title("My report") names the browser
+*                   tab; without title() webdoc uses the document's file name.
 *          The document name may be typed in quotes. Without a name, wdinit
 *          keeps webdoc's default document (<dofile>.html). The global
 *          webdoc2htmlpath holds the absolute path of the document.
@@ -13,7 +15,7 @@ version 14
 * HEADERFile, not HeaderFile: syntax option capitals must be an initial
 * substring, and the malformed form made a typed headerfile() fall through
 * to the * catch-all silently -- the option never worked as documented.
-syntax [anything(id="document name")] [, HEADERFile(string) *]
+syntax [anything(id="document name")] [, HEADERFile(string) TITle(string) *]
 * syntax keeps outer quotes in anything; webdoc init got them back as part
 * of the name, giving "report".html and a broken buttonclose.
 local anything `anything'
@@ -69,11 +71,15 @@ else {
     }
 }
 
+* The <title> element, shown in the browser tab (1.1.7)
+local ttl
+if `"`macval(title)'"' != "" local ttl `"title(`"`macval(title)'"')"'
+
 * Bare wdinit: keep the document webdoc do opened for this do-file
 * (<dofile>.html) and only add the header. webdoc init without a name
 * updates the open document; with an empty quoted name it failed r(198).
 if `"`anything'"' == "" {
-    webdoc init, `macval(options)' header2(include(`"`hpath'"'))
+    webdoc init, `macval(options)' header2(include(`"`hpath'"') `macval(ttl)')
     global webdoc2htmlpath `"${WebDoc_docname}"'
     exit
 }
@@ -128,7 +134,7 @@ if `"${WebDoc_dofile}"' != "" & `"${WebDoc_docname}"' != "" {
 
 * Call webdoc init, injecting the header file into <head> via include()
 * All other options (replace, logall, grdir, etc.) pass through via `options'
-webdoc init `"`anything'"', `macval(options)' header2(include(`"`hpath'"'))
+webdoc init `"`anything'"', `macval(options)' header2(include(`"`hpath'"') `macval(ttl)')
 * webdoc stores the absolute document path; webdoc2 uses it for the
 * closing-command scrub, cleanup and open (a relative name such as
 * out/report went wrong when the do-file changed directory).
