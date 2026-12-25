@@ -319,13 +319,11 @@ Examples:{break}
 {cmd:wdiframe https://example.com, width(80%) height(900px) border}
 
 {phang2}
-{bf:Important: iframe targets must be in the same directory as the report.}
+{bf:Important: keep iframe targets in the same directory as the report.}
 When the parent HTML is opened via {cmd:file://} (the default for webdoc2
-output), modern browsers (Chrome, Safari, Firefox) enforce the same-origin
-policy {it:per directory} for the {cmd:file://} scheme. An iframe in
-{cmd:/Projects/reports/report.html} cannot load {cmd:/Desktop/dashboard.html} even
-though both paths resolve correctly on disk. The iframe silently renders
-blank (and the browser console will usually show a CORS/cross-origin error).
+output), some browsers
+may refuse to show an iframe whose file is in another folder, and the panel is
+then blank.
 
 {phang2}
 {bf:Two fixes:}

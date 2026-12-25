@@ -262,7 +262,7 @@ These are the lessons from building real reports with `webdoc2`. Some of these a
 6. **`wdnavbar*` and `wdwidth` go OUTSIDE any `wd`/`button` block.** They emit HTML structure; the logger interprets them as Stata commands inside a stlog.
 7. **`else` starts a line of its own.** `} else {` stops the build with "code follows on the same line as close brace", r(198), as in any do-file.
 8. **`wd` takes `webdoc stlog` options, but not `nooutput`, `nodo`, `cmdlog`, or `dosave`.** `webdoc do` applies those only to literal `webdoc stlog` lines it finds when scanning the do-file, so `wd` stops with r(198) when you give it one of them. Write `webdoc stlog, nooutput` … `webdoc stlog close` for such sections.
-9. **Same-origin policy for iframes.** When you open the HTML via `file://`, iframes can only load files from the *same directory*. Either co-locate the iframe target with the report, or serve the directory with `python3 -m http.server`.
+9. **Iframes in a page opened from disk.** When you open the HTML via `file://`, some browsers may refuse to show an iframe whose file is in *another folder*. Either co-locate the iframe target with the report, or serve the directory with `python3 -m http.server`.
 
 ---
 
@@ -289,7 +289,7 @@ A `wd`, `button`, or `graphbutton` above that line was not closed. Add `wdclose`
 
 **The HTML built but the iframe is blank.**
 
-Open the rendered HTML, open the browser's JS console (`Cmd-Option-J` in Chrome on Mac). You'll see a CORS / same-origin error. Co-locate the iframe target with the report, or serve via `python3 -m http.server`.
+Open the rendered HTML, open the browser's JS console (`Cmd-Option-J` in Chrome on Mac). Look for a missing file or a same-origin error. Check the file name, co-locate the iframe target with the report, or serve via `python3 -m http.server`.
 
 **My `webdoc` updated and now everything breaks.**
 
