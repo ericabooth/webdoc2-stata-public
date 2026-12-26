@@ -1,5 +1,5 @@
 *==============================================================================*
-* test_webdoc2.do -- battery for webdoc2 v1.1.8
+* test_webdoc2.do -- battery for webdoc2 v1.1.9
 * Run:  stata-mp -b do test_webdoc2.do ["/path/to/pkg"]
 * Requires Ben Jann's webdoc (ssc install webdoc), which webdoc2 wraps.
 * webdoc commands act only while -webdoc do- is processing a do-file, so the
@@ -385,6 +385,21 @@ assert strpos(`"`html'"', "--wd-page-width: 90%; } body {") > 0
 local html = fileread("`site'/tt3.html")
 assert strpos(`"`html'"', "} body { max-width") == 0
 di as res "TEST 20 OK: wdwidth sets the page width; pages without it fill the window"
+
+*--- (21) quoted words inside free text and labels stay as typed (1.1.9) -----
+file open h using "qt.do", write replace
+file write h "wdinit qt, replace" _n `"wput "A" and "B""' _n `"wputh1 "Good" and bad"' _n `"wputh2 "Whole, quoted""' _n
+file write h "wput = equals first" _n `"wdimg a.png, alt(Say "hi")"' _n "wdlist" _n `"wditem "x" or "y""' _n "wdlistend" _n "webdoc close" _n
+file close h
+webdoc2 qt.do
+local html = fileread("`site'/qt.html")
+assert strpos(`"`html'"', `"<p>"A" and "B"</p>"') > 0
+assert strpos(`"`html'"', `"<h1 id="good-and-bad">"Good" and bad</h1>"') > 0
+assert strpos(`"`html'"', `"<h2 id="whole-quoted">Whole, quoted</h2>"') > 0
+assert strpos(`"`html'"', "<p>= equals first</p>") > 0
+assert strpos(`"`html'"', "Say &quot;hi&quot;") > 0
+assert strpos(`"`html'"', `"<li>"x" or "y"</li>"') > 0
+di as res "TEST 21 OK: quoted words in text, labels, and alt()"
 
 cd "`wd0'"
 mata: _wd2t_rmtree(st_local("site"))

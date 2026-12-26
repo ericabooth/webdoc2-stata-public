@@ -7,7 +7,9 @@
 *cap program drop wputh1
 program define wputh1
 version 14
-local text `0'
+* outer quotes come off only when they enclose the whole text
+gettoken text rest : 0
+if trim(`"`macval(rest)'"') != "" local text `"`macval(0)'"'
 
 * Slugify the heading text into an id.
 local id = lower(`"`text'"')

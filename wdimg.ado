@@ -9,7 +9,12 @@
 *cap program drop wdimg
 program define wdimg
 version 14
-syntax [anything(equalok everything)] [, SRC(string) Width(string) Alt(string) Caption(string)]
+syntax [anything(equalok everything)] [, SRC(string) Width(string) Alt(string asis) Caption(string asis)]
+* outer quotes come off only when they enclose the whole text
+foreach o in alt caption {
+    gettoken text rest : `o'
+    if trim(`"`macval(rest)'"') == "" local `o' `"`macval(text)'"'
+}
 
 * Strip any outer double-quotes the user typed around the positional arg.
 * `syntax [anything]` preserves outer quotes literally, which would otherwise
@@ -31,6 +36,8 @@ local widthpart ""
 if `"`width'"' != "" local widthpart `" width=`q'`macval(width)'`q'"'
 
 local altpart ""
+* a double quote inside the text would end the attribute
+local alt : subinstr local alt `"""' "&quot;", all
 if `"`alt'"' != "" local altpart `" alt=`q'`macval(alt)'`q'"'
 
 if `"`caption'"' != "" {

@@ -39,10 +39,10 @@ That's a complete, navigable HTML report. Run `webdoc2 quickstart.do, open` and 
 - **Literate programming in plain Stata.** Headings, paragraphs, code blocks, graphs, lists, navbars: every output type is a one-word command (`wputh2`, `button`, `wdlist`, `wdnavbar`…). You write no `<div class="...">` boilerplate, no HTML escapes, and no JavaScript.
 - **Click-to-expand code and graph panels.** `button`/`buttonclose` and `graphbutton`/`graphbuttonclose` wrap any logged block in a Bootstrap accordion. Readers see your narrative; they click to dig into the code.
 - **Auto-anchored headings and TOC.** `wputh1 Summary Statistics` emits `<h1 id="summary-statistics">…</h1>` and JavaScript fills a `wdtoc` placeholder with links to every heading on the page, so you set no `id` by hand.
-- **Responsive Bootstrap-5 navbar.** `wdnavbar` + `wdnavdropdown` give you a navbar with dropdown menus to in-page anchors and top-level external links. You write the structure in 5 lines, with no HTML.
+- **Responsive Bootstrap-5 navbar.** `wdnavbar` + `wdnavdropdown` give you a navbar with dropdown menus to in-page anchors and top-level external links. You write no HTML.
 - **Embed dashboards.** `wdiframe sparkta_dashboard.html, height(800px)` drops an interactive dashboard into the report. It works with [`sparkta`](https://ideas.repec.org/c/boc/bocode/s459646.html) and `statashiny`.
 - **Reproducible by default.** Every report is built by re-running the do-file. Numbers, figures, and panel contents always match the code that produced them.
-- **One command to build + open + clean up.** `webdoc2 myreport.do, open cleanup` runs the do-file, scrubs the intermediate logs, and opens the HTML in your default browser.
+- **Build, open, and clean up.** `webdoc2 myreport.do, open cleanup` runs the do-file, scrubs the intermediate logs, and opens the HTML in your default browser.
 
 ---
 
@@ -50,7 +50,7 @@ That's a complete, navigable HTML report. Run `webdoc2 quickstart.do, open` and 
 
 ## Installation
 
-This is the **slightly tricky part**: `webdoc2` is a wrapper, so it depends on Ben Jann's `webdoc` being installed first. All three steps are one-liners in Stata. `webdoc2` requires Stata 14 or newer.
+`webdoc2` is a wrapper, so install Ben Jann's `webdoc` first. `webdoc2` requires Stata 14 or newer.
 
 ### 1. Install the upstream dependency (Ben Jann's `webdoc`)
 
@@ -66,7 +66,7 @@ That comes from SSC and is a hard dependency. `webdoc2` will not work without it
 net install webdoc2, from("https://raw.githubusercontent.com/ericabooth/webdoc2-stata-public/main/") replace
 ```
 
-This puts 29 `.ado` files and the help file in your `PLUS` directory.
+This puts the `.ado` files and the help file in your `PLUS` directory.
 
 ### 3. (Optional) Get an editable `header.html`
 
@@ -302,6 +302,7 @@ An example site built with `webdoc2`: <https://ericabooth.github.io/Webdoc2_Exam
 
 ## Version history
 
+- **1.1.9** (2026-12-27): the text commands, menu labels, `alt()`, and `caption()` keep quoted words inside the text, as in `wput "A" and "B"`.
 - **1.1.8** (2026-12-25): `wdwidth` sets the width of the whole page, navbar included, and centers it.
 - **1.1.7** (2026-12-25): `wdinit` accepts `title()` for the browser tab, and a long `wdnavbar` menu continues on a second row.
 - **1.1.6** (2026-11-09): `webdoc2 help` checks the setup and then opens the help file. `wdinit` works without a name, names and labels may be typed in quotes, `wgraph` accepts a graph name, `open` accepts `~/` paths, and `cleanup` deletes only the numbered log files that `webdoc` writes.

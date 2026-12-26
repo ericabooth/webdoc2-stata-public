@@ -14,7 +14,8 @@ version 14
 syntax [anything(equalok everything)] [, Id(string) Center Indent(string) Depth(integer 3)]
 
 * 1.1.6: strip outer quotes (a quoted label kept them in the HTML)
-local anything `anything'
+gettoken label rest : anything
+if trim(`"`macval(rest)'"') == "" local anything `"`macval(label)'"'
 if "`id'"         == "" local id       "wd-toc"
 if `"`anything'"' == "" local anything "Contents"
 

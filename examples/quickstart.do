@@ -4,7 +4,7 @@
 * Build with:    webdoc2 quickstart.do, open
 * Result:        quickstart.html in this folder, opened in your browser.
 *
-* Five commands you really need to remember:
+* Commands to remember:
 *   wdinit name, replace      open report
 *   wputh1 / wputh2 text      heading + auto anchor id
 *   wput text                 a paragraph
