@@ -1,5 +1,5 @@
 *! wdinit - webdoc init with Bootstrap 5 header injection
-*! version 1.1.10 20261227 Eric Booth (part of webdoc2)
+*! version 1.1.11 20261227 Eric Booth (part of webdoc2)
 *          Default: header.html in the working directory or on the adopath,
 *                   else the built-in header in _webdoc2_header.ado.
 *          Custom:  wdinit myfile, replace headerfile("mytheme.html")
@@ -81,6 +81,7 @@ if `"`macval(title)'"' != "" local ttl `"title(`"`macval(title)'"')"'
 if `"`anything'"' == "" {
     webdoc init, `macval(options)' header2(include(`"`hpath'"') `macval(ttl)')
     global webdoc2htmlpath `"${WebDoc_docname}"'
+    mata: st_global("webdoc2logstem", pathjoin(pathjoin(st_global("WebDoc_path"), st_global("WebDoc_logdir")), st_global("WebDoc_prefix") + "#"))
     exit
 }
 
@@ -139,4 +140,6 @@ webdoc init `"`anything'"', `macval(options)' header2(include(`"`hpath'"') `macv
 * closing-command scrub, cleanup and open (a relative name such as
 * out/report went wrong when the do-file changed directory).
 global webdoc2htmlpath `"${WebDoc_docname}"'
+* where webdoc writes the numbered logs: folder (logdir()) plus prefix; for cleanup
+mata: st_global("webdoc2logstem", pathjoin(pathjoin(st_global("WebDoc_path"), st_global("WebDoc_logdir")), st_global("WebDoc_prefix") + "#"))
 end

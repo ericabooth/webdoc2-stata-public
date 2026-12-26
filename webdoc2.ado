@@ -1,4 +1,4 @@
-*! Custom webdoc2 :  version 1.1.10 20261227 Eric Booth
+*! Custom webdoc2 :  version 1.1.11 20261227 Eric Booth
 *! webdoc2: HTML reports from a do-file, built on Ben Jann's webdoc
 * Commands in the package:
 *       wd and  wdclose
@@ -20,7 +20,7 @@ version 14
 * Replace is parsed here because webdoc do always gets replace (see below);
 * before 1.1.6 the word was deleted from the option string with subinstr(),
 * which also cut it out of arguments such as grdir(replacefigs).
-syntax [anything] [, open Cleanup Replace LOGALL *]
+syntax [anything] [, open Cleanup Replace LOGALL cd *]
 * logall makes -webdoc do- wrap every command it does not recognise as a
 * webdoc command in its own stlog. wdinit, wput and the other webdoc2
 * commands are not recognised, so wdinit landed inside a log section and
@@ -78,18 +78,31 @@ if _rc == 0 {
     }
 }
 
+* cd: run the do-file from its own folder and return afterwards. This is done
+* here because webdoc's cd option cannot return to a path with blanks.
+if "`cd'" != "" {
+    local pwd0 `"`c(pwd)'"'
+    mata: st_local("dodir", _wd2_dirname(st_local("autodoc")))
+    quietly cd `"`dodir'"'
+    mata: st_local("anything", pathbasename(st_local("dofile")))
+}
+
 global webdoc2htmlpath ""
+global webdoc2logstem ""
 * wdinit reads this to skip its rerun warning: webdoc2 always passes replace.
 global webdoc2_running 1
 capture noisily webdoc do `"`anything'"', replace `macval(o)'
 local rc = _rc
 global webdoc2_running ""
 cap webdoc close
+if "`cd'" != "" quietly cd `"`pwd0'"'
 
 * wdinit communicates the absolute document path (webdoc's own
 * ${WebDoc_docname}); without wdinit, webdoc wrote the automatic document.
 local htmlpath `"${webdoc2htmlpath}"'
 global webdoc2htmlpath ""
+local logstem `"${webdoc2logstem}"'
+global webdoc2logstem ""
 if `"`htmlpath'"' == "" local htmlpath `"`autodoc'"'
 * Expand a leading ~ (pathisabs() accepts it, so webdoc keeps it as typed)
 if substr(`"`htmlpath'"', 1, 2) == "~/" {
@@ -98,8 +111,8 @@ if substr(`"`htmlpath'"', 1, 2) == "~/" {
     if `"`home'"' != "" local htmlpath `"`home'`=substr(`"`htmlpath'"', 2, .)'"'
 }
 
-* Put back a report that the automatic init emptied, unless it was the target
-if `"`autobak'"' != "" & `"`htmlpath'"' != `"`autodoc'"' {
+* Put back a report that the automatic init emptied, unless the build wrote it
+if `"`autobak'"' != "" & (`rc' | `"`htmlpath'"' != `"`autodoc'"') {
     local autolen 0
     capture quietly checksum `"`autodoc'"'
     if _rc == 0 local autolen = r(filelen)
@@ -115,6 +128,7 @@ webdoc2findreplace `"`htmlpath'"'
 * ── Optional cleanup: delete intermediate .log / .smcl files ──────────────
 * The HTML embeds stlog content inline, so the per-block log files are NOT
 * referenced after build. PNG/JPG/SVG graphs ARE referenced and stay.
+* wdinit records where webdoc writes them (options logdir() and prefix()).
 * webdoc names them <stem>_1.log, <stem>_2.log, ... up to the last section
 * number, which the HTML holds as id="stlog-#"; it never writes
 * <stem>.log, so that name (a user's own log) is left alone since 1.1.6.
@@ -123,13 +137,15 @@ if "`cleanup'" != "" {
     if substr(`"`stem'"', -5, .) == ".html" {
         local stem = substr(`"`stem'"', 1, strlen(`"`stem'"') - 5)
     }
+    local stem `"`stem'_"'
+    if `"`logstem'"' != "" local stem = substr(`"`logstem'"', 1, strlen(`"`logstem'"') - 1)
     local nlast 0
     capture mata: st_local("nlast", strofreal(_wd2_nlogs(st_local("htmlpath"))))
     local nremoved = 0
     forvalues i = 1/`nlast' {
-        cap erase `"`stem'_`i'.log"'
+        cap erase `"`stem'`i'.log"'
         if !_rc local ++nremoved
-        cap erase `"`stem'_`i'.smcl"'
+        cap erase `"`stem'`i'.smcl"'
         if !_rc local ++nremoved
     }
     di as txt "webdoc2 cleanup: removed `nremoved' intermediate .log/.smcl file(s) (PNG/JPG graphs kept)."
@@ -238,6 +254,15 @@ real scalar _wd2_scrub(string scalar fn, string scalar tmp)
     fwrite(fh, t)
     fclose(fh)
     return(1)
+}
+
+// Returns the folder part of a path.
+string scalar _wd2_dirname(string scalar fn)
+{
+    string scalar dir, file
+
+    pathsplit(fn, dir = "", file = "")
+    return(dir)
 }
 
 // Returns the highest section number (id="stlog-#") in the report, or 0.

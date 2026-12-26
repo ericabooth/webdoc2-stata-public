@@ -244,9 +244,9 @@ webdoc2 myreport.do [, open cleanup OPTIONS]
 | `open` | After build, open the HTML in your default browser (`open` on macOS, `start` on Windows, `xdg-open` on Linux). |
 | `cleanup` | Delete the intermediate `REPORT_1.log`, `REPORT_2.log`, … (and `.smcl`) files generated for each `wd`/`button`/`graphbutton` block. PNG/JPG graph files are kept (the HTML references them), and so are a `REPORT.log` of your own and logs numbered above the last section of the report. |
 | `replace` | Not needed: `webdoc2` always passes `replace` to `webdoc do`, so rebuilding over an existing report works. |
-| other | Any other option is passed through to `webdoc do` unchanged (e.g. `grdir()`, `cd`). `logall` stops with r(198), because it would wrap `wdinit` and the other webdoc2 commands in stlog sections. |
+| other | Any other option is passed through to `webdoc do` unchanged (e.g. `grdir()`, `nodo`). `logall` stops with r(198), because it would wrap `wdinit` and the other webdoc2 commands in stlog sections. |
 
-A relative `wdinit` name is relative to Stata's working directory, not to the do-file: `webdoc2 sub/report.do` run from the parent folder writes `report.html` in the parent folder. Build from the do-file's folder, or add webdoc's `cd` option (`webdoc2 sub/report.do, cd`).
+A relative `wdinit` name is relative to Stata's working directory, not to the do-file: `webdoc2 sub/report.do` run from the parent folder writes `report.html` in the parent folder. Build from the do-file's folder, or add the `cd` option (`webdoc2 sub/report.do, cd`).
 
 ---
 
@@ -302,6 +302,7 @@ An example site built with `webdoc2`: <https://ericabooth.github.io/Webdoc2_Exam
 
 ## Version history
 
+- **1.1.11** (2026-12-27): `cleanup` looks for the numbered log files where `logdir()` and `prefix()` of `wdinit` put them. When a build stops with an error before the do-file writes its report, an earlier `DOFILE.html` is kept. `cd` works from folders with spaces in their paths.
 - **1.1.10** (2026-12-27): `cleanup` deletes the numbered log files up to the number of the last logged section in the report, and keeps files with higher numbers.
 - **1.1.9** (2026-12-27): the text commands, menu labels, `alt()`, and `caption()` keep quoted words inside the text, as in `wput "A" and "B"`.
 - **1.1.8** (2026-12-25): `wdwidth` sets the width of the whole page, navbar included, and centers it.
