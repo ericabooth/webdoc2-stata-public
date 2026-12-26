@@ -223,7 +223,7 @@ See [examples/mwe_full.do](examples/mwe_full.do) for a longer example that uses 
 | `wdnavdropdown LABEL [, id()]` … `wdnavdropdownclose` | Dropdown menu inside the navbar |
 | `wdnavdropdownitem LABEL, href(#anchor)` | One item inside a dropdown; `#anchor` matches a `wputh*` auto‑id |
 | `wdtoc [TITLE] [, depth(N) id() center indent(CSS length)]` | In‑page table of contents (JS auto‑fills with heading links) |
-| `wdwidth 1100px` | Set the width of Bootstrap `.container` blocks (any CSS length; default 90%). Open one with `webdoc put <div class="container">` and close it with `webdoc put </div>`. |
+| `wdwidth 1100px` | Set the width of the page and center it (any CSS length; `wdwidth` alone means 90%). A page without `wdwidth` fills the browser window. |
 | `wdimg PATH [, width() alt() caption(TEXT) src()]` | Static image, optionally wrapped in `<figure>` |
 | `wdiframe SRC [, width() height(H) class() border src()]` | Embed an iframe (dashboards, sub‑reports) |
 | `wdlist` / `wditemize` / `wdenumerate` … `wditem TEXT` … `wdlistend` | Dashed / round / numbered lists |
@@ -302,6 +302,7 @@ An example site built with `webdoc2`: <https://ericabooth.github.io/Webdoc2_Exam
 
 ## Version history
 
+- **1.1.8** (2026-12-25): `wdwidth` sets the width of the whole page, navbar included, and centers it.
 - **1.1.7** (2026-12-25): `wdinit` accepts `title()` for the browser tab, and a long `wdnavbar` menu continues on a second row.
 - **1.1.6** (2026-11-09): `webdoc2 help` checks the setup and then opens the help file. `wdinit` works without a name, names and labels may be typed in quotes, `wgraph` accepts a graph name, `open` accepts `~/` paths, and `cleanup` deletes only the numbered log files that `webdoc` writes.
 - **1.1.5** (2026-11-09): `wdinit` uses a built-in header when `header.html` is not installed, and `headerfile()` accepts absolute and `~/` paths. `wdimg` writes `width()` and `alt()` to the HTML. `wd` now stops when it is given `nooutput`, `nodo`, `cmdlog`, or `dosave` (earlier versions showed the output; `webdoc stlog, nooutput` hides it).

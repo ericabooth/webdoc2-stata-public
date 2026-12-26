@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 1.1.7 25dec2026 Author: Eric Booth}{...}
+{* *! version 1.1.8 25dec2026 Author: Eric Booth}{...}
 {vieweralsosee "[P] webdoc" "help webdoc"}{...}
 {viewerjumpto "Syntax" "webdoc2##syntax"}{...}
 {viewerjumpto "Description" "webdoc2##description"}{...}
@@ -68,7 +68,7 @@ will use) and display this help file:
 
 {phang2}{cmd:wdtoc} [{it:title}] [{cmd:,} {cmd:id(}{it:string}{cmd:)} {cmd:center} {cmd:indent(}{it:spec}{cmd:)} {cmd:depth(}{it:#}{cmd:)}] {hline 2} Insert an auto-generated in-page table of contents{p_end}
 
-{phang2}{cmd:wdwidth} [{it:width}] {hline 2} Set the width of Bootstrap {cmd:.container} blocks (default: {cmd:90%}). Any CSS value accepted: {cmd:80%}, {cmd:1200px}, {cmd:100%}, etc.{p_end}
+{phang2}{cmd:wdwidth} [{it:width}] {hline 2} Set the width of the page and center it ({cmd:wdwidth} alone means {cmd:90%}). Any CSS value accepted: {cmd:80%}, {cmd:1200px}, {cmd:100%}, etc.{p_end}
 
 {phang2}{cmd:wdiframe} {it:src} [{cmd:,} {cmd:width()} {cmd:height()} {cmd:class()} {cmd:border}] {hline 2} Embed an iframe (Sparkta dashboards, external pages, sub-reports){p_end}
 
@@ -278,24 +278,21 @@ Examples:{break}
 {cmd:wdtoc Outline, indent(2em) depth(4)}{break}
 {cmd:wdtoc} {space 2}(defaults: title {cmd:Contents}, depth {cmd:3}, left-aligned)
 
-{phang}{bf:Width of Container Blocks}
+{phang}{bf:Page Width}
 
 {phang2}
-{cmd:wdwidth} writes a short {cmd:<style>} block that overrides the
-{cmd:--wd-page-width} CSS variable. The default (set in {cmd:header.html}) is
-{cmd:90%}. The variable sets the width of Bootstrap {cmd:.container} blocks
-only; text outside such a block is not affected. Open a block with
-{cmd:webdoc put <div class="container">} and close it with
-{cmd:webdoc put </div>}. Call {cmd:wdwidth} anywhere outside a stlog block.
-The setting applies to the whole page, wherever you call it. Any CSS length
-is accepted.
+{cmd:wdwidth} writes a short {cmd:<style>} block that limits the page, navbar
+included, to the width you give and centers it. A page without {cmd:wdwidth}
+fills the browser window. Call {cmd:wdwidth} anywhere outside a stlog block.
+The setting applies to the whole page, wherever you call it; with two calls,
+the last one counts. Any CSS length is accepted.
 
 {phang2}
 Examples:{break}
 {cmd:wdwidth 80%}{break}
 {cmd:wdwidth 1200px}{break}
 {cmd:wdwidth 100%}{break}
-{cmd:wdwidth} {space 4}(resets to {cmd:90%})
+{cmd:wdwidth} {space 4}(same as {cmd:wdwidth 90%})
 
 {phang}{bf:Media & Lists}
 
@@ -628,6 +625,10 @@ floating back-to-top button appears after scrolling down.
 
 {marker history}{...}
 {title:Version history}
+
+{pstd}
+{bf:1.1.8} (25dec2026): {cmd:wdwidth} sets the width of the whole page, navbar
+included, and centers it.{p_end}
 
 {pstd}
 {bf:1.1.7} (25dec2026): {cmd:wdinit} accepts {cmd:title()} for the browser tab,

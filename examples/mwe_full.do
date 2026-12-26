@@ -20,8 +20,7 @@
 
 wdinit mwe_full, replace
 
-* Width of Bootstrap .container blocks (default 90%). This page has no such
-* block, so the line only shows the syntax.
+* Width of the page, centered in the browser window
 wdwidth 1100px
 
 * ── 1. Navbar with dropdown + external link ────────────────────────────
@@ -106,7 +105,7 @@ wput  wdnavdropdown LABEL -- dropdown menu for in-page anchors
 
 wputh2 Layout
 wput  wdtoc TITLE, depth(N) -- in-page table of contents
-wput  wdwidth 90% -- set the width of Bootstrap .container blocks
+wput  wdwidth 90% -- set the width of the page and center it
 wput  wdimg PATH, caption(TEXT) -- image with optional figure caption
 wput  wdiframe SRC, height(H) -- iframe (dashboards, sub-reports)
 

@@ -1,5 +1,5 @@
 *==============================================================================*
-* test_webdoc2.do -- battery for webdoc2 v1.1.7
+* test_webdoc2.do -- battery for webdoc2 v1.1.8
 * Run:  stata-mp -b do test_webdoc2.do ["/path/to/pkg"]
 * Requires Ben Jann's webdoc (ssc install webdoc), which webdoc2 wraps.
 * webdoc commands act only while -webdoc do- is processing a do-file, so the
@@ -368,6 +368,23 @@ webdoc2 tt3.do
 local html = fileread("`site'/tt3.html")
 assert strpos(`"`html'"', "<title>tt3.html</title>") > 0
 di as res "TEST 19 OK: title() in named and bare wdinit; default title; wrapping menu"
+
+*--- (20) wdwidth limits the page body; pages without it have no limit -------
+file open h using "wt.do", write replace
+file write h "wdinit wt, replace" _n "wdwidth 700px" _n "wput hello" _n "webdoc close" _n
+file close h
+webdoc2 wt.do
+local html = fileread("`site'/wt.html")
+assert strpos(`"`html'"', "--wd-page-width: 700px; } body { max-width: var(--wd-page-width)") > 0
+file open h using "wt2.do", write replace
+file write h "wdinit wt2, replace" _n "wdwidth" _n "wput hello" _n "webdoc close" _n
+file close h
+webdoc2 wt2.do
+local html = fileread("`site'/wt2.html")
+assert strpos(`"`html'"', "--wd-page-width: 90%; } body {") > 0
+local html = fileread("`site'/tt3.html")
+assert strpos(`"`html'"', "} body { max-width") == 0
+di as res "TEST 20 OK: wdwidth sets the page width; pages without it fill the window"
 
 cd "`wd0'"
 mata: _wd2t_rmtree(st_local("site"))

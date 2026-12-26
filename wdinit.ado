@@ -1,5 +1,5 @@
 *! wdinit - webdoc init with Bootstrap 5 header injection
-*! version 1.1.7 20261225 Eric Booth (part of webdoc2)
+*! version 1.1.8 20261225 Eric Booth (part of webdoc2)
 *          Default: header.html in the working directory or on the adopath,
 *                   else the built-in header in _webdoc2_header.ado.
 *          Custom:  wdinit myfile, replace headerfile("mytheme.html")
