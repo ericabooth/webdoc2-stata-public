@@ -31,6 +31,11 @@ if "`logall'" != "" {
     di as err "         Use wd/wdclose (or webdoc stlog) around the output to show."
     exit 198
 }
+mata: st_local("misread", strofreal(_wd2_misread("anything")))
+if `misread' {
+    di as err "webdoc2: Stata reads a part of the name as a macro ($ or a left quote); use another name"
+    exit 198
+}
 local o `"`macval(options)'"'
 * Strip any outer double-quotes that syntax preserves (handles quoted paths)
 local anything `anything'
@@ -254,6 +259,14 @@ real scalar _wd2_scrub(string scalar fn, string scalar tmp)
     fwrite(fh, t)
     fclose(fh)
     return(1)
+}
+
+// Does Stata read a part of the text in local macro n as a macro of its own?
+// A file name with such a part would lead to another file.
+real scalar _wd2_misread(string scalar n)
+{
+    if (_stata("local _wd2_v " + char(96) + char(34) + char(96) + n + char(39) + char(34) + char(39), 1)) return(1)
+    return(st_local("_wd2_v") != st_local(n))
 }
 
 // Returns the folder part of a path.

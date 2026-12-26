@@ -79,6 +79,13 @@ if `"`macval(title)'"' != "" local ttl `"title(`"`macval(title)'"')"'
 * (<dofile>.html) and only add the header. webdoc init without a name
 * updates the open document; with an empty quoted name it failed r(198).
 if `"`anything'"' == "" {
+    * webdoc empties the document before it reads the header file, so a header
+    * file with the name of the document would be lost
+    mata: st_local("same", strofreal(_wdinit_fullname(st_local("hpath")) == _wdinit_fullname(st_global("WebDoc_docname"))))
+    if `same' {
+        di as err `"wdinit: headerfile() is the document itself, `hpath'; give one of them another name"'
+        exit 602
+    }
     webdoc init, `macval(options)' header2(include(`"`hpath'"') `macval(ttl)')
     global webdoc2htmlpath `"${WebDoc_docname}"'
     mata: st_global("webdoc2logstem", pathjoin(pathjoin(st_global("WebDoc_path"), st_global("WebDoc_logdir")), st_global("WebDoc_prefix") + "#"))
@@ -89,6 +96,13 @@ if `"`anything'"' == "" {
 local htmlfn `"`anything'"'
 if lower(substr(`"`htmlfn'"',-5,.)) != ".html" {
     local htmlfn `"`htmlfn'.html"'
+}
+* webdoc empties the document before it reads the header file, so a header
+* file with the name of the document would be lost
+mata: st_local("same", strofreal(_wdinit_fullname(st_local("hpath")) == _wdinit_fullname(st_local("htmlfn"))))
+if `same' {
+    di as err `"wdinit: headerfile() is the document itself, `hpath'; give one of them another name"'
+    exit 602
 }
 
 * -webdoc do- prepends its own optionless `webdoc init "<dofile basename>"'
@@ -142,4 +156,29 @@ webdoc init `"`anything'"', `macval(options)' header2(include(`"`hpath'"') `macv
 global webdoc2htmlpath `"${WebDoc_docname}"'
 * where webdoc writes the numbered logs: folder (logdir()) plus prefix; for cleanup
 mata: st_global("webdoc2logstem", pathjoin(pathjoin(st_global("WebDoc_path"), st_global("WebDoc_logdir")), st_global("WebDoc_prefix") + "#"))
+end
+
+version 14
+mata:
+// a path in one spelling, lowercase: the folder is the one the system opens
+string scalar _wdinit_fullname(string scalar p0)
+{
+    string scalar s, dir, base, here
+
+    s = p0
+    if (s == "~" | substr(s, 1, 2) == "~/" | substr(s, 1, 2) == "~" + char(92)) {
+        stata("local _wd_h : environment " + (st_global("c(os)") == "Windows" ? "USERPROFILE" : "HOME"), 1)
+        s = st_local("_wd_h") + substr(s, 2, .)
+    }
+    s = pathisabs(s) ? s : pathjoin(pwd(), s)
+    dir = base = ""
+    pathsplit(s, dir, base)
+    here = pwd()
+    if (_chdir(dir + "/") == 0) {
+        s = pathjoin(pwd(), base)
+        (void) _chdir(here)
+    }
+    else s = pathresolve(pwd(), s)
+    return(ustrlower(ustrnormalize(subinstr(s, char(92), "/"), "nfc")))
+}
 end
