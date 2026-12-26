@@ -497,7 +497,9 @@ navbar features of webdoc2.
 {bf:4. Global ID counter.} {cmd:$tttt1} numbers the accordions: each
 {cmd:button} or {cmd:graphbutton} gets {cmd:id="wdAcc}{it:#}{cmd:"} and
 {cmd:id="collapse}{it:#}{cmd:"}. Do not overwrite it or collapsible panels
-will break.
+will break. {cmd:$tttt2} numbers the navbar dropdowns in the same way. Both
+counters stay in memory after a build, so a second build in the same session
+goes on counting.
 
 {pstd}
 {bf:5. Anchor navigation.} Single-page reports just need {cmd:href(#slug)};

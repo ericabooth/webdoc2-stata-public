@@ -117,6 +117,16 @@ if `"${WebDoc_dofile}"' != "" & `"${WebDoc_docname}"' != "" {
     mata: st_local("straydoc", pathrmsuffix(st_global("WebDoc_dofile")) + ".html")
     mata: st_local("wdtarget", pathisabs(st_local("htmlfn")) ? st_local("htmlfn") : pathjoin(pwd(), st_local("htmlfn")))
     if `"${WebDoc_docname}"' == `"`straydoc'"' {
+        * webdoc_closeout_fh() lives in webdoc.ado and is private to it,
+        * so calling it from here always failed (r(3499), hidden by
+        * capture) and leaked one file handle per build; after 48 builds
+        * in a session every build died with r(3611). _fclose() is
+        * built in. Set the global to missing so webdoc's own cleanup
+        * does not close the reused handle number a second time.
+        if `"${WebDoc_docname_FH}"' != "" & `"${WebDoc_docname_FH}"' != "." {
+            capture mata: (void) _fclose(${WebDoc_docname_FH})
+            global WebDoc_docname_FH "."
+        }
         if `"`wdtarget'"' == `"`straydoc'"' {
             * Same name for document and do-file: the stray IS the target, so
             * it cannot be removed here. The rerun still breaks unless webdoc
@@ -129,16 +139,6 @@ if `"${WebDoc_dofile}"' != "" & `"${WebDoc_docname}"' != "" {
             }
         }
         else {
-            * webdoc_closeout_fh() lives in webdoc.ado and is private to it,
-            * so calling it from here always failed (r(3499), hidden by
-            * capture) and leaked one file handle per build; after 48 builds
-            * in a session every build died with r(3611). _fclose() is
-            * built in. Set the global to missing so webdoc's own cleanup
-            * does not close the reused handle number a second time.
-            if `"${WebDoc_docname_FH}"' != "" & `"${WebDoc_docname_FH}"' != "." {
-                capture mata: (void) _fclose(${WebDoc_docname_FH})
-                global WebDoc_docname_FH "."
-            }
             capture quietly checksum `"`straydoc'"'
             if _rc == 0 & r(filelen) == 0 {
                 capture erase `"`straydoc'"'
