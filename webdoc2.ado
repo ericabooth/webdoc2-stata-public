@@ -1,4 +1,4 @@
-*! Custom webdoc2 :  version 1.1.9 20261227 Eric Booth
+*! Custom webdoc2 :  version 1.1.10 20261227 Eric Booth
 *! webdoc2: HTML reports from a do-file, built on Ben Jann's webdoc
 * Commands in the package:
 *       wd and  wdclose
@@ -115,15 +115,18 @@ webdoc2findreplace `"`htmlpath'"'
 * ── Optional cleanup: delete intermediate .log / .smcl files ──────────────
 * The HTML embeds stlog content inline, so the per-block log files are NOT
 * referenced after build. PNG/JPG/SVG graphs ARE referenced and stay.
-* webdoc names them <stem>_1.log, <stem>_2.log, ...; it never writes
+* webdoc names them <stem>_1.log, <stem>_2.log, ... up to the last section
+* number, which the HTML holds as id="stlog-#"; it never writes
 * <stem>.log, so that name (a user's own log) is left alone since 1.1.6.
 if "`cleanup'" != "" {
     local stem `"`htmlpath'"'
     if substr(`"`stem'"', -5, .) == ".html" {
         local stem = substr(`"`stem'"', 1, strlen(`"`stem'"') - 5)
     }
+    local nlast 0
+    capture mata: st_local("nlast", strofreal(_wd2_nlogs(st_local("htmlpath"))))
     local nremoved = 0
-    forvalues i = 1/500 {
+    forvalues i = 1/`nlast' {
         cap erase `"`stem'_`i'.log"'
         if !_rc local ++nremoved
         cap erase `"`stem'_`i'.smcl"'
@@ -235,6 +238,28 @@ real scalar _wd2_scrub(string scalar fn, string scalar tmp)
     fwrite(fh, t)
     fclose(fh)
     return(1)
+}
+
+// Returns the highest section number (id="stlog-#") in the report, or 0.
+real scalar _wd2_nlogs(string scalar fn)
+{
+    real scalar   fh, m
+    string scalar s, pat
+
+    fh = _fopen(fn, "r")
+    if (fh < 0) return(0)
+    fseek(fh, 0, 1)
+    m = ftell(fh)
+    fseek(fh, 0, -1)
+    s = (m > 0 ? fread(fh, m) : "")
+    fclose(fh)
+    pat = "id=" + char(34) + "stlog-([0-9]+)" + char(34)
+    m   = 0
+    while (ustrregexm(s, pat) > 0) {
+        m = max((m, strtoreal(ustrregexs(1))))
+        s = substr(s, strpos(s, ustrregexs(0)) + strlen(ustrregexs(0)), .)
+    }
+    return(m)
 }
 
 // Writes the one-line script that opens fn and returns the command line.

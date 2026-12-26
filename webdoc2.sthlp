@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 1.1.9 27dec2026 Author: Eric Booth}{...}
+{* *! version 1.1.10 27dec2026 Author: Eric Booth}{...}
 {vieweralsosee "[P] webdoc" "help webdoc"}{...}
 {viewerjumpto "Syntax" "webdoc2##syntax"}{...}
 {viewerjumpto "Description" "webdoc2##description"}{...}
@@ -103,7 +103,8 @@ and Linux ({cmd:xdg-open}). The file is opened by its absolute path.{p_end}
 ({cmd:report_1.log}, {cmd:report_2.log}, ...). PNG/JPG/SVG graph files are
 kept because the HTML references them. The log of a {cmd:wd} section with a
 {it:name}, {it:name}{cmd:.log}, is kept too. The output HTML, any image files,
-and a log of your own named {cmd:report.log} are untouched.{p_end}
+a log of your own named {cmd:report.log}, and logs numbered above the last
+section of the report are untouched.{p_end}
 {p2col:{cmd:replace}}Accepted but not needed: {cmd:webdoc2} always passes
 {cmd:replace} to {cmd:webdoc do}, so rebuilding over an existing report
 works.{p_end}
@@ -182,7 +183,7 @@ code" collapsible accordion. Requires Bootstrap 5 JS (loaded by {cmd:wdinit}).
 All accept free-form text including commas and words like "using", "if", "in".
 
 {phang2}
-The three heading commands ({cmd:wputh1}, {cmd:wputh2}, {cmd:wputh3})
+The heading commands ({cmd:wputh1}, {cmd:wputh2}, {cmd:wputh3})
 automatically receive an {cmd:id="..."} attribute derived from the heading
 text: lowercased, runs of non-alphanumeric characters replaced by {cmd:-},
 trimmed at both ends. Slugs are ASCII only: accented and other non-ASCII
@@ -298,7 +299,7 @@ Examples:{break}
 {phang}{bf:Media & Lists}
 
 {phang2}
-{cmd:wdiframe}: Embed an iframe with sensible defaults (no border, rounded
+{cmd:wdiframe}: Embed an iframe with a default style (no border, rounded
 corners, drop shadow, vertical margin). Useful for Sparkta dashboards,
 embedded HTML reports, and external pages.
 
@@ -435,7 +436,7 @@ Example:
 {phang2}{cmd:. net install webdoc2, from("https://raw.githubusercontent.com/ericabooth/webdoc2-stata-public/main/") replace}{p_end}
 
 {pstd}
-This is enough: {cmd:wdinit} uses the built-in header when
+No other file is needed: {cmd:wdinit} uses the built-in header when
 {cmd:header.html} is not installed. {cmd:net install} does not copy
 {cmd:header.html} (an ancillary file). To get an editable copy for a custom
 theme, run this line, which places it in the working directory:
@@ -628,6 +629,11 @@ floating back-to-top button appears after scrolling down.
 
 {marker history}{...}
 {title:Version history}
+
+{pstd}
+{bf:1.1.10} (27dec2026): {cmd:cleanup} deletes the numbered log files up to the
+number of the last logged section in the report, and keeps files with higher
+numbers.{p_end}
 
 {pstd}
 {bf:1.1.9} (27dec2026): the text commands, menu labels, {cmd:alt()}, and

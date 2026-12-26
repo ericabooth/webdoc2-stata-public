@@ -42,7 +42,7 @@ That's a complete, navigable HTML report. Run `webdoc2 quickstart.do, open` and 
 - **Responsive Bootstrap-5 navbar.** `wdnavbar` + `wdnavdropdown` give you a navbar with dropdown menus to in-page anchors and top-level external links. You write no HTML.
 - **Embed dashboards.** `wdiframe sparkta_dashboard.html, height(800px)` drops an interactive dashboard into the report. It works with [`sparkta`](https://ideas.repec.org/c/boc/bocode/s459646.html) and `statashiny`.
 - **Reproducible by default.** Every report is built by re-running the do-file. Numbers, figures, and panel contents always match the code that produced them.
-- **Build, open, and clean up.** `webdoc2 myreport.do, open cleanup` runs the do-file, scrubs the intermediate logs, and opens the HTML in your default browser.
+- **Build, open, and clean up.** `webdoc2 myreport.do, open cleanup` runs the do-file, deletes the intermediate logs, and opens the HTML in your default browser.
 
 ---
 
@@ -242,7 +242,7 @@ webdoc2 myreport.do [, open cleanup OPTIONS]
 | Option | What it does |
 | --- | --- |
 | `open` | After build, open the HTML in your default browser (`open` on macOS, `start` on Windows, `xdg-open` on Linux). |
-| `cleanup` | Delete the intermediate `REPORT_1.log`, `REPORT_2.log`, … (and `.smcl`) files generated for each `wd`/`button`/`graphbutton` block. PNG/JPG graph files are kept (the HTML references them), and so is a `REPORT.log` of your own. |
+| `cleanup` | Delete the intermediate `REPORT_1.log`, `REPORT_2.log`, … (and `.smcl`) files generated for each `wd`/`button`/`graphbutton` block. PNG/JPG graph files are kept (the HTML references them), and so are a `REPORT.log` of your own and logs numbered above the last section of the report. |
 | `replace` | Not needed: `webdoc2` always passes `replace` to `webdoc do`, so rebuilding over an existing report works. |
 | other | Any other option is passed through to `webdoc do` unchanged (e.g. `grdir()`, `cd`). `logall` stops with r(198), because it would wrap `wdinit` and the other webdoc2 commands in stlog sections. |
 
@@ -302,6 +302,7 @@ An example site built with `webdoc2`: <https://ericabooth.github.io/Webdoc2_Exam
 
 ## Version history
 
+- **1.1.10** (2026-12-27): `cleanup` deletes the numbered log files up to the number of the last logged section in the report, and keeps files with higher numbers.
 - **1.1.9** (2026-12-27): the text commands, menu labels, `alt()`, and `caption()` keep quoted words inside the text, as in `wput "A" and "B"`.
 - **1.1.8** (2026-12-25): `wdwidth` sets the width of the whole page, navbar included, and centers it.
 - **1.1.7** (2026-12-25): `wdinit` accepts `title()` for the browser tab, and a long `wdnavbar` menu continues on a second row.
