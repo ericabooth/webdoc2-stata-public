@@ -316,10 +316,10 @@ Examples:{break}
 {cmd:wdiframe https://example.com, width(80%) height(900px) border}
 
 {phang2}
-{bf:Important: keep iframe targets in the same directory as the report.}
+{bf:Important: keep iframe targets in the report's folder or in a folder inside it, with relative paths.}
 When the parent HTML is opened via {cmd:file://} (the default for webdoc2
 output), some browsers
-may refuse to show an iframe whose file is in another folder, and the panel is
+may refuse to show an iframe whose file is outside the report's folder, and the panel is
 then blank.
 
 {phang2}
