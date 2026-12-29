@@ -1,4 +1,4 @@
-*! Custom webdoc2 :  version 1.1.11 20261227 Eric Booth
+*! Custom webdoc2 :  version 1.1.12 20261227 Eric Booth
 *! webdoc2: HTML reports from a do-file, built on Ben Jann's webdoc
 * Commands in the package:
 *       wd and  wdclose

@@ -1,5 +1,5 @@
 *==============================================================================*
-* test_webdoc2.do -- battery for webdoc2 v1.1.11
+* test_webdoc2.do -- battery for webdoc2 v1.1.12
 * Run:  stata-mp -b do test_webdoc2.do ["/path/to/pkg"]
 * Requires Ben Jann's webdoc (ssc install webdoc), which webdoc2 wraps.
 * webdoc commands act only while -webdoc do- is processing a do-file, so the
@@ -400,6 +400,39 @@ assert strpos(`"`html'"', "<p>= equals first</p>") > 0
 assert strpos(`"`html'"', "Say &quot;hi&quot;") > 0
 assert strpos(`"`html'"', `"<li>"x" or "y"</li>"') > 0
 di as res "TEST 21 OK: quoted words in text, labels, and alt()"
+
+*--- (22) button label and open; the script that sizes sparkta2 iframes (1.1.12) ---
+file open h using "bt.do", write replace
+file write h "wdinit bt, replace" _n `"button "Show code""' _n "display 1" _n "buttonclose" _n "button, label(Results, all) open" _n "display 2" _n "buttonclose" _n
+file write h `"button "A" and "B""' _n "display 3" _n "buttonclose" _n `"button, label(Say "hi")"' _n "display 4" _n "buttonclose" _n
+file write h "button" _n "display 5" _n "buttonclose" _n "webdoc close" _n
+file close h
+webdoc2 bt.do
+local html = fileread("`site'/bt.html")
+assert strpos(`"`html'"', "<small>Show code</small>") > 0
+assert strpos(`"`html'"', "<small>Results, all</small>") > 0
+assert strpos(`"`html'"', `"<small>"A" and "B"</small>"') > 0
+assert strpos(`"`html'"', `"<small>Say "hi"</small>"') > 0
+assert strpos(`"`html'"', "<small>Click to view code</small>") > 0
+assert strpos(`"`html'"', "accordion-collapse collapse show") > 0
+assert strpos(`"`html'"', `"aria-expanded="true""') > 0 & strpos(`"`html'"', `"aria-expanded="false""') > 0
+assert strpos(`"`html'"', "sparkta2-resize") > 0
+di as res "TEST 22 OK: button labels and open; iframe script in the header"
+
+*--- (23) Markdown-style `name` in text and labels builds as typed (1.1.12) ----
+local b = char(96)
+file open h using "mk.do", write replace
+file write h "wdinit mk, replace" _n "wdnavbar My `b'site`b'" _n "wdnavitem The `b'nav`b' one, href(#a)" _n "wdnavbarclose" _n
+file write h "wputh1 A `b'h1`b' head" _n "wputh2 A `b'h2`b' head" _n "wputh3 A `b'h3`b' head" _n "wput Text (e.g. `b'yn_lbl`b')." _n
+file write h "wdlist" _n "wditem Value labels: lowercase (e.g. `b'yn_lbl`b')." _n "wdlistend" _n
+file write h "button Show `b'code`b'" _n "display 1" _n "buttonclose" _n "webdoc close" _n
+file close h
+webdoc2 mk.do
+local html = fileread("`site'/mk.html")
+mata: _wd2_h = subinstr(st_local("html"), char(96), "@")
+mata: st_local("nbt", strofreal(sum(strpos(J(1, 8, _wd2_h), (">My @site@", "The @nav@ one", "A @h1@ head", "A @h2@ head", "A @h3@ head", "<p>Text (e.g. @yn_lbl@).</p>", "<li>Value labels: lowercase (e.g. @yn_lbl@).</li>", "<small>Show @code@</small>")) :== 0)))
+assert `nbt' == 0
+di as res "TEST 23 OK: backticks in text and labels"
 
 cd "`wd0'"
 mata: _wd2t_rmtree(st_local("site"))

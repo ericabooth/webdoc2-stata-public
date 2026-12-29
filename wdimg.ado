@@ -13,7 +13,8 @@ syntax [anything(equalok everything)] [, SRC(string) Width(string) Alt(string as
 * outer quotes come off only when they enclose the whole text
 foreach o in alt caption {
     gettoken text rest : `o'
-    if trim(`"`macval(rest)'"') == "" local `o' `"`macval(text)'"'
+    * (in Mata, so that a `name` in the text does not start a macro)
+    mata: st_local(st_local("o"), strtrim(st_local("rest")) == "" ? st_local("text") : st_local(st_local("o")))
 }
 
 * Strip any outer double-quotes the user typed around the positional arg.

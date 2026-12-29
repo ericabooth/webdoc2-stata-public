@@ -335,3 +335,19 @@ document.addEventListener('DOMContentLoaded', function () {
 
 });
 </script>
+<script>
+/* webdoc2 1.1.12: sparkta2 pages in iframes (wdiframe). Every sparkta2 page posts {type:'sparkta2-resize', height:h}; set the
+   iframe that sent it to that height + 12 px. An iframe with the attribute data-skip-resize keeps its height. */
+window.addEventListener('message', function (e) {
+  if (!e.data || e.data.type !== 'sparkta2-resize') return;
+  var ifrs = document.querySelectorAll('iframe');
+  for (var i = 0; i < ifrs.length; i++) {
+    if (ifrs[i].contentWindow === e.source) {
+      if (ifrs[i].hasAttribute('data-skip-resize')) break;
+      ifrs[i].style.height = (e.data.height + 12) + 'px';
+      ifrs[i].setAttribute('scrolling', 'no');
+      break;
+    }
+  }
+});
+</script>

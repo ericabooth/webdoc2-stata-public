@@ -15,7 +15,8 @@ syntax [anything(equalok everything)] [, Id(string) Center Indent(string) Depth(
 
 * 1.1.6: strip outer quotes (a quoted label kept them in the HTML)
 gettoken label rest : anything
-if trim(`"`macval(rest)'"') == "" local anything `"`macval(label)'"'
+* (in Mata, so that a `name` in the text does not start a macro)
+mata: st_local("anything", strtrim(st_local("rest")) == "" ? st_local("label") : st_local("anything"))
 if "`id'"         == "" local id       "wd-toc"
 if `"`anything'"' == "" local anything "Contents"
 

@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 1.1.11 27dec2026 Author: Eric Booth}{...}
+{* *! version 1.1.12 27dec2026 Author: Eric Booth}{...}
 {vieweralsosee "[P] webdoc" "help webdoc"}{...}
 {viewerjumpto "Syntax" "webdoc2##syntax"}{...}
 {viewerjumpto "Description" "webdoc2##description"}{...}
@@ -46,7 +46,7 @@ will use) and display this help file:
 {phang2}{cmd:wd} [{it:name}] [{cmd:,} {it:options}] {hline 2} Open a webdoc stlog (alias for {cmd:webdoc stlog}; {cmd:nooutput}, {cmd:nodo}, {cmd:cmdlog}, {cmd:dosave} not allowed){p_end}
 {phang2}{cmd:wdclose} {hline 2} Close a webdoc stlog (alias for {cmd:webdoc stlog close}){p_end}
 
-{phang2}{cmd:button} {hline 2} Open a Bootstrap accordion "Click to view code" section (starts stlog){p_end}
+{phang2}{cmd:button} [{it:"label"}] [{cmd:,} {cmd:label(}{it:text}{cmd:)} {cmd:open}] {hline 2} Open a Bootstrap accordion section (starts stlog); the label defaults to "Click to view code", and {cmd:open} starts it expanded (1.1.12){p_end}
 {phang2}{cmd:buttonclose} {hline 2} Close the code accordion (ends stlog){p_end}
 
 {phang2}{cmd:graphbutton} {hline 2} Open a Bootstrap accordion "Click to view" section (starts stlog){p_end}
@@ -307,7 +307,7 @@ embedded HTML reports, and external pages.
 {p2colset 9 22 22 2}
 {p2col:{it:src}}First positional argument or {cmd:src()}: URL or file path.{p_end}
 {p2col:{cmd:width()}}CSS width. Default: {cmd:100%}.{p_end}
-{p2col:{cmd:height()}}CSS height. Default: {cmd:800px}.{p_end}
+{p2col:{cmd:height()}}CSS height. Default: {cmd:800px}. For a {cmd:sparkta2} page this is the starting height: the header then fits the iframe to the page. To keep a fixed height, write the iframe with {cmd:webdoc put} and the attribute {cmd:data-skip-resize="1"}.{p_end}
 {p2col:{cmd:class()}}Extra CSS class(es) for custom styling.{p_end}
 {p2col:{cmd:border}}Add a thin grey border (off by default).{p_end}
 {p2colreset}{...}
@@ -472,6 +472,11 @@ the {cmd:net get} line there, or name a theme file:
 {cmd:wdinit myfile, replace headerfile("myheader.html")}.
 
 
+{phang}{bf:r(198) on newer Stata syntax}{p_end}
+{pstd}{cmd:webdoc2} runs your do-file at version 14, whatever version you set
+before it. Put a version prefix on newer commands, for example
+{cmd:version 18: table} {it:...}.{p_end}
+
 {marker tips}{...}
 {title:Tips & Tricks}
 
@@ -632,6 +637,16 @@ floating back-to-top button appears after scrolling down.
 
 {marker history}{...}
 {title:Version history}
+
+{pstd}
+{bf:1.1.12} (27dec2026): {cmd:button} takes an optional label, as
+{cmd:button} {it:"label"} or {cmd:button, label(}{it:text}{cmd:)}, and
+{cmd:open} starts the section expanded; a bare {cmd:button} is unchanged. The
+header sets the height of an iframe that holds a {cmd:sparkta2} page to the
+height that page reports; an iframe with the attribute
+{cmd:data-skip-resize} keeps its height. Text with a word in backticks, as in
+Markdown, no longer stops {cmd:wput}, {cmd:wditem}, the menu commands, and the
+heading commands with r(198) or r(132).{p_end}
 
 {pstd}
 {bf:1.1.11} (27dec2026): {cmd:cleanup} looks for the numbered log files where
